@@ -10,3 +10,6 @@ Pilates PDFs/
 
 # Generated export bundles (rebuilt from the files in this repo)
 *.zip
+
+# Secrets
+.env*
