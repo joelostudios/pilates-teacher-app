@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Local Claude Code settings (machine-specific)
+.claude/settings.local.json
+.claude/*.lock
+
+# Copyrighted training manuals. Never commit: this repo is public.
+Pilates PDFs/
+
+# Generated export bundles (rebuilt from the files in this repo)
+*.zip

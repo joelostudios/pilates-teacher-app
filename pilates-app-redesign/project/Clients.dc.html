@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@keyframes ps-rise { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+@keyframes ps-slide { from{transform:translateX(100%)} to{transform:translateX(0)} }
+* { box-sizing:border-box; }
+body { margin:0; }
+::placeholder { color:#a89f93; }
+input:focus, textarea:focus, select:focus { outline:none; }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#faf8f5;color:#2e2a26;font-family:'Inter',sans-serif;display:flex;">
+
+  <aside style="width:246px;flex-shrink:0;background:#3f5c47;display:flex;flex-direction:column;padding:26px 18px;position:sticky;top:0;height:100vh;">
+    <a href="Clients.dc.html" style="display:flex;align-items:center;gap:10px;padding:0 8px;margin-bottom:30px;text-decoration:none;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d7e8d4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c0-6 4-10 10-10 1 8-3 14-10 14-3 0-4-2-4-4z"/><path d="M6 18C10 14 14 10 18 6"/></svg>
+      <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;color:#f7f4ee;letter-spacing:0.3px;">Pilates Studio</span>
+    </a>
+    <div style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#a8c2a3;padding:0 10px;margin-bottom:8px;">Studio</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;">
+      <a href="Clients.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.14);color:#f7f4ee;font-size:13.5px;font-weight:600;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>
+        Clients
+      </a>
+      <a href="Session Builder.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="4" rx="1.5"/><path d="M4 10V8a2 2 0 0 1 2-2h1M20 10V8a2 2 0 0 0-2-2h-1M4 14v2a2 2 0 0 0 2 2h1M20 14v2a2 2 0 0 1-2 2h-1"/></svg>
+        Session Builder
+      </a>
+      <a href="Class Builder.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        Class Builder
+      </a>
+      <a href="Reference Library.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5z"/><path d="M20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/></svg>
+        Reference Library
+      </a>
+    </nav>
+    <div style="flex:1;"></div>
+    <button style="display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:11px;border:1px solid rgba(255,255,255,0.16);background:transparent;color:#d7e0d4;font-size:12.5px;cursor:pointer;font-family:inherit;">Log out</button>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:44px 52px 100px;">
+    <div style="max-width:1180px;margin:0 auto;">
+
+      <sc-if value="{{ isListView }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:8px;">
+          <h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;margin:0;color:#2e2a26;">Clients</h1>
+          <button onClick="{{ openNewClient }}" style="display:flex;align-items:center;gap:7px;padding:10px 20px;background:#7a9e82;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">+ Add Client</button>
+        </div>
+        <p style="color:#7a7068;font-size:13.5px;margin:8px 0 28px;max-width:600px;">Profiles, conditions, 3-month plans and session history — everything you need before and during a session.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;">
+          <sc-for list="{{ clientsList }}" as="c" hint-placeholder-count="3">
+            <div onClick="{{ c.onClick }}" style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:22px;cursor:pointer;box-shadow:0 2px 10px rgba(60,50,35,0.05);">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                <div style="width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:16px;color:#fff;background:{{ c.avatarBg }};">{{ c.initials }}</div>
+                <div>
+                  <div style="font-size:17px;font-weight:600;font-family:'Cormorant Garamond',serif;">{{ c.name }}</div>
+                  <div style="font-size:11.5px;color:#7a7068;">Age {{ c.age }} · {{ c.sessionLength }} min · {{ c.classesPerWeek }}x/week</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:10.5px;padding:3px 10px;border-radius:20px;font-weight:600;background:{{ c.expBg }};color:{{ c.expColor }};white-space:nowrap;">{{ c.experience }}</span>
+                <sc-if value="{{ c.hasConditions }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size:10.5px;padding:3px 10px;border-radius:20px;background:#f3efe9;color:#7a7068;font-weight:500;white-space:nowrap;">{{ c.conditionLabel }}</span>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isProfileView }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#7a7068;margin-bottom:20px;">
+          <span onClick="{{ backToList }}" style="cursor:pointer;color:#5e8067;">Clients</span>
+          <span>›</span>
+          <span>{{ client.name }}</span>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;flex-wrap:wrap;gap:14px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:48px;height:48px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:17px;color:#fff;background:{{ client.avatarBg }};">{{ client.initials }}</div>
+            <div>
+              <h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;margin:0 0 3px;">{{ client.name }}</h1>
+              <div style="font-size:12.5px;color:#7a7068;">Age {{ client.age }} · {{ client.sessionLength }} min sessions · {{ client.classesPerWeek }}x per week</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button onClick="{{ openEditClient }}" style="padding:8px 15px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;">Edit</button>
+            <button onClick="{{ deleteClientAction }}" style="padding:8px 15px;background:none;border:1px solid #e0b0a8;color:#d97054;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;">Delete</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:4px;border-bottom:1px solid #e8e2d9;margin-bottom:26px;flex-wrap:wrap;">
+          <sc-for list="{{ profileTabs }}" as="t" hint-placeholder-count="5">
+            <sc-if value="{{ t.active }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ t.onClick }}" style="padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:#5e8067;border-bottom:2px solid #7a9e82;margin-bottom:-1px;font-family:inherit;white-space:nowrap;">{{ t.label }}</button>
+            </sc-if>
+            <sc-if value="{{ !t.active }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ t.onClick }}" style="padding:10px 16px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:#7a7068;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:inherit;white-space:nowrap;">{{ t.label }}</button>
+            </sc-if>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ isOverviewTab }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start;">
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:22px;">
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#8a9a86;margin-bottom:9px;">Goals</div>
+                <p style="font-size:13.5px;line-height:1.6;margin:0;color:#4a453f;">{{ client.goals }}</p>
+              </div>
+              <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:22px;">
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#8a9a86;margin-bottom:13px;">Recent Sessions</div>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <sc-for list="{{ client.recentSessions }}" as="s" hint-placeholder-count="3">
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#faf8f5;border-radius:10px;flex-wrap:wrap;gap:8px;">
+                      <div>
+                        <div style="font-size:13px;font-weight:600;">{{ s.summary }}</div>
+                        <div style="font-size:11px;color:#7a7068;margin-top:2px;">{{ s.dateLabel }}</div>
+                      </div>
+                      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                        <sc-for list="{{ s.tags }}" as="t" hint-placeholder-count="2">
+                          <span style="font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;white-space:nowrap;background:{{ t.bg }};color:{{ t.color }};">{{ t.label }}</span>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:22px;">
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#8a9a86;margin-bottom:11px;">Current Plan Focus</div>
+                <div style="font-size:16px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:2px;">{{ client.currentPlanApparatus }}</div>
+                <div style="font-size:13px;color:#4a453f;margin-bottom:10px;">{{ client.currentPlanFocusText }}</div>
+                <div style="font-size:11px;color:#7a7068;">Week {{ client.currentWeek }} of 12</div>
+              </div>
+              <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:22px;">
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#8a9a86;margin-bottom:11px;">Active Conditions</div>
+                <sc-if value="{{ client.hasConditions }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <sc-for list="{{ client.conditions }}" as="cond" hint-placeholder-count="2">
+                      <span style="font-size:10.5px;padding:3px 10px;border-radius:20px;background:#f3efe9;color:#7a7068;font-weight:500;white-space:nowrap;">{{ cond.name }}</span>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ !client.hasConditions }}" hint-placeholder-val="{{ true }}">
+                  <div style="font-size:12.5px;color:#a89f93;">None on file</div>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isHealthTab }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+            <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:22px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+                <div style="font-size:19px;font-weight:600;font-family:'Cormorant Garamond',serif;">Conditions</div>
+                <button onClick="{{ openConditionPicker }}" style="padding:7px 14px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">+ Add condition</button>
+              </div>
+              <sc-if value="{{ client.hasConditions }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <sc-for list="{{ client.conditions }}" as="cond" hint-placeholder-count="2">
+                    <div onClick="{{ cond.onOpen }}" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#faf8f5;border-radius:10px;cursor:pointer;flex-wrap:wrap;gap:8px;">
+                      <div style="display:flex;align-items:center;gap:9px;">
+                        <span style="font-size:13px;font-weight:600;">{{ cond.name }}</span>
+                        <sc-if value="{{ cond.custom }}" hint-placeholder-val="{{ false }}">
+                          <span style="font-size:9.5px;letter-spacing:0.4px;text-transform:uppercase;color:#a89f93;">custom</span>
+                        </sc-if>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="font-size:11px;color:#5e8067;">View reference →</span>
+                        <button onClick="{{ cond.onRemove }}" style="background:none;border:none;color:#a89f93;cursor:pointer;padding:4px;display:flex;">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ !client.hasConditions }}" hint-placeholder-val="{{ true }}">
+                <div style="text-align:center;padding:28px 10px;">
+                  <div style="font-size:13px;color:#7a7068;margin-bottom:4px;">No conditions tagged yet</div>
+                  <div style="font-size:11.5px;color:#a89f93;">Add one to keep reference notes handy during planning</div>
+                </div>
+              </sc-if>
+            </div>
+
+            <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:22px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+                <div style="font-size:19px;font-weight:600;font-family:'Cormorant Garamond',serif;">Symptom Log</div>
+                <button onClick="{{ openSymptomForm }}" style="padding:7px 14px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">+ Log observation</button>
+              </div>
+
+              <sc-if value="{{ symptomForm.open }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#faf8f5;border-radius:10px;padding:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;">
+                  <div>
+                    <label style="display:block;font-size:10.5px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Location</label>
+                    <select value="{{ symptomForm.location }}" onChange="{{ symptomForm.onLocationChange }}" style="width:100%;padding:9px 12px;border:1px solid #e8e2d9;border-radius:8px;font-size:13px;font-family:inherit;background:#fff;color:#2e2a26;">
+                      <sc-for list="{{ symptomLocationOptions }}" as="loc" hint-placeholder-count="6">
+                        <option value="{{ loc }}">{{ loc }}</option>
+                      </sc-for>
+                    </select>
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:10.5px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">What did you notice?</label>
+                    <input type="text" placeholder="e.g. sharp pinch at end range…" value="{{ symptomForm.description }}" onChange="{{ symptomForm.onDescChange }}" style="width:100%;padding:9px 12px;border:1px solid #e8e2d9;border-radius:8px;font-size:13px;font-family:inherit;background:#fff;color:#2e2a26;"/>
+                  </div>
+                  <div style="display:flex;gap:8px;justify-content:flex-end;">
+                    <button onClick="{{ symptomForm.onCancel }}" style="padding:7px 14px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">Cancel</button>
+                    <button onClick="{{ symptomForm.onSave }}" style="padding:7px 14px;background:#7a9e82;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">Save</button>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ client.hasSymptoms }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <sc-for list="{{ client.symptoms }}" as="sym" hint-placeholder-count="2">
+                    <div onClick="{{ sym.onOpen }}" style="padding:12px 14px;background:#faf8f5;border-radius:10px;cursor:pointer;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                        <span style="font-size:13px;font-weight:600;">{{ sym.location }}</span>
+                        <span style="font-size:10.5px;color:#a89f93;">{{ sym.dateLabel }}</span>
+                      </div>
+                      <div style="font-size:12px;color:#4a453f;">{{ sym.description }}</div>
+                      <div style="font-size:11px;color:#5e8067;margin-top:6px;">View related patterns →</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ !client.hasSymptoms }}" hint-placeholder-val="{{ true }}">
+                <div style="text-align:center;padding:28px 10px;">
+                  <div style="font-size:13px;color:#7a7068;">No observations logged yet</div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isPlanTab }}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{ planEndingSoon }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;background:#f0e8dc;border:1px solid #ddc9a8;border-radius:12px;padding:14px 18px;margin-bottom:20px;flex-wrap:wrap;">
+              <div style="font-size:13px;"><strong style="color:#2e2a26;">This plan wraps up in {{ weeksRemaining }} weeks.</strong> <span style="color:#5c5248;">Extend it or start a new cycle when ready.</span></div>
+              <button onClick="{{ extendPlanAction }}" style="padding:9px 16px;background:#7a9e82;color:#fff;border:none;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">Extend Plan</button>
+            </div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <sc-for list="{{ planWeeks }}" as="w" hint-placeholder-count="12">
+              <sc-if value="{{ !w.isEditing }}" hint-placeholder-val="{{ true }}">
+                <div onClick="{{ w.onEdit }}" style="display:flex;align-items:center;gap:16px;padding:13px 18px;border-radius:10px;cursor:pointer;background:{{ w.rowBg }};border:1px solid {{ w.rowBorder }};opacity:{{ w.rowOpacity }};flex-wrap:wrap;">
+                  <div style="width:34px;flex-shrink:0;font-size:12px;color:#7a7068;font-weight:600;">W{{ w.n }}</div>
+                  <div style="flex:1 1 200px;min-width:160px;">
+                    <div style="font-size:13.5px;font-weight:600;">{{ w.apparatus }}</div>
+                    <div style="font-size:11px;color:#7a7068;">{{ w.focus }}</div>
+                  </div>
+                  <div style="flex-shrink:0;font-size:11px;color:#5e8067;font-weight:600;">{{ w.statusLabel }}</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ w.isEditing }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:16px 18px;border-radius:10px;background:#ffffff;border:1px solid #7a9e82;display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:11.5px;color:#7a7068;">Editing Week {{ w.n }}</div>
+                  <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:10px;">
+                    <div>
+                      <label style="display:block;font-size:10.5px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Apparatus</label>
+                      <select value="{{ w.editApparatus }}" onChange="{{ w.onApparatusChange }}" style="width:100%;padding:9px 12px;border:1px solid #e8e2d9;border-radius:8px;font-size:13px;font-family:inherit;background:#faf8f5;color:#2e2a26;">
+                        <sc-for list="{{ apparatusOptions }}" as="ap" hint-placeholder-count="16">
+                          <option value="{{ ap }}">{{ ap }}</option>
+                        </sc-for>
+                      </select>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:10.5px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Focus</label>
+                      <input type="text" value="{{ w.editFocus }}" onChange="{{ w.onFocusChange }}" style="width:100%;padding:9px 12px;border:1px solid #e8e2d9;border-radius:8px;font-size:13px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;justify-content:flex-end;">
+                    <button onClick="{{ w.onCancelEdit }}" style="padding:7px 14px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">Cancel</button>
+                    <button onClick="{{ w.onSaveEdit }}" style="padding:7px 14px;background:#7a9e82;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">Save</button>
+                  </div>
+                </div>
+              </sc-if>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isAssessmentTab }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:10px;">
+            <div style="font-size:13px;color:#4a453f;font-weight:500;">{{ assessmentProgressLabel }}</div>
+            <button onClick="{{ saveAssessmentLater }}" style="padding:8px 15px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">Save &amp; continue later</button>
+          </div>
+          <div style="height:6px;background:#f0e8dc;border-radius:20px;overflow:hidden;margin:10px 0 22px;">
+            <div style="height:100%;background:#7a9e82;border-radius:20px;width:{{ assessmentProgressPct }};transition:width 0.3s ease;"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <sc-for list="{{ assessmentSections }}" as="sec" hint-placeholder-count="4">
+              <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;overflow:hidden;">
+                <div onClick="{{ sec.onToggle }}" style="display:flex;align-items:center;justify-content:space-between;padding:15px 20px;cursor:pointer;flex-wrap:wrap;gap:10px;">
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <span style="font-size:16px;font-weight:600;font-family:'Cormorant Garamond',serif;">{{ sec.label }}</span>
+                    <span style="font-size:10.5px;padding:3px 10px;border-radius:20px;font-weight:600;white-space:nowrap;background:{{ sec.badgeBg }};color:{{ sec.badgeColor }};">{{ sec.badgeLabel }}</span>
+                  </div>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7a7068" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:{{ sec.chevronRotate }};transition:transform 0.2s;"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <sc-if value="{{ sec.expanded }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:0 20px 20px;border-top:1px solid #f0ece4;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;">
+                      <sc-for list="{{ sec.fields }}" as="f" hint-placeholder-count="3">
+                        <div>
+                          <div style="font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#a89f93;margin-bottom:4px;">{{ f.label }}</div>
+                          <div style="font-size:13px;color:#2e2a26;">{{ f.value }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <label style="display:flex;align-items:center;gap:9px;cursor:pointer;width:fit-content;">
+                      <span style="position:relative;width:38px;height:22px;flex-shrink:0;display:inline-block;">
+                        <input type="checkbox" checked="{{ sec.complete }}" onChange="{{ sec.onToggleComplete }}" style="opacity:0;width:0;height:0;"/>
+                        <span style="position:absolute;inset:0;background:{{ sec.trackColor }};border-radius:20px;transition:0.2s;"></span>
+                        <span style="position:absolute;width:16px;height:16px;top:3px;left:{{ sec.thumbLeft }};background:#fff;border-radius:50%;transition:0.2s;box-shadow:0 1px 2px rgba(0,0,0,0.2);"></span>
+                      </span>
+                      <span style="font-size:12.5px;color:#4a453f;">Mark section complete</span>
+                    </label>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isHandoffTab }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:22px;">
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#8a9a86;margin-bottom:12px;">At a glance</div>
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div>
+                  <div style="font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#a89f93;margin-bottom:4px;">Goals</div>
+                  <div style="font-size:13px;">{{ client.goals }}</div>
+                </div>
+                <div>
+                  <div style="font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#a89f93;margin-bottom:4px;">Conditions</div>
+                  <div style="font-size:13px;">{{ client.conditionsSummary }}</div>
+                </div>
+                <div>
+                  <div style="font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:#a89f93;margin-bottom:4px;">Current plan focus</div>
+                  <div style="font-size:13px;">{{ client.currentPlanApparatus }} — {{ client.currentPlanFocusText }}</div>
+                </div>
+              </div>
+            </div>
+            <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;">
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#8a9a86;">Substitute handoff</div>
+              <p style="font-size:13px;color:#4a453f;line-height:1.6;margin:0;">Generate a simplified, safety-first view for a substitute instructor — no editing controls, no working notes.</p>
+              <button onClick="{{ openHandoff }}" style="padding:11px 20px;background:#7a9e82;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Generate Handoff Summary</button>
+            </div>
+          </div>
+        </sc-if>
+
+      </sc-if>
+
+    </div>
+  </main>
+
+  <sc-if value="{{ showClientModal }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(30,26,20,0.45);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div style="background:#ffffff;border-radius:20px;width:100%;max-width:520px;padding:32px;animation:ps-rise 0.2s ease;max-height:88vh;overflow-y:auto;">
+        <div style="font-size:22px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:20px;">{{ clientModalTitle }}</div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Name *</label>
+            <input type="text" value="{{ formData.name }}" onChange="{{ onFormNameChange }}" placeholder="Client name" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Age</label>
+              <input type="number" value="{{ formData.age }}" onChange="{{ onFormAgeChange }}" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Experience</label>
+              <select value="{{ formData.experience }}" onChange="{{ onFormExperienceChange }}" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Session length</label>
+              <select value="{{ formData.sessionLength }}" onChange="{{ onFormLenChange }}" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;">
+                <option value="40">40 minutes</option>
+                <option value="50">50 minutes</option>
+                <option value="60">60 minutes</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Classes / week</label>
+              <select value="{{ formData.classesPerWeek }}" onChange="{{ onFormCpwChange }}" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;">
+                <sc-for list="{{ cpwOptions }}" as="n" hint-placeholder-count="5">
+                  <option value="{{ n }}">{{ n }}x per week</option>
+                </sc-for>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Goals</label>
+            <input type="text" value="{{ formData.goals }}" onChange="{{ onFormGoalsChange }}" placeholder="e.g. core strength, mobility" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:24px;">
+          <button onClick="{{ closeClientModal }}" style="padding:10px 20px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Cancel</button>
+          <button onClick="{{ saveClientAction }}" style="padding:10px 22px;background:#7a9e82;color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Save Client</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ conditionPicker.open }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(30,26,20,0.45);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div style="background:#ffffff;border-radius:20px;width:100%;max-width:460px;max-height:78vh;display:flex;flex-direction:column;animation:ps-rise 0.2s ease;">
+        <div style="padding:22px 24px 16px;border-bottom:1px solid #f0ece4;">
+          <div style="font-size:19px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:12px;">Add condition</div>
+          <input type="text" placeholder="Search conditions…" value="{{ conditionPicker.search }}" onChange="{{ conditionPicker.onSearchChange }}" style="width:100%;padding:10px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:13px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+        </div>
+        <div style="overflow-y:auto;padding:12px 24px;flex:1;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <sc-for list="{{ conditionPicker.results }}" as="r" hint-placeholder-count="5">
+              <div onClick="{{ r.onAdd }}" style="padding:11px 14px;border-radius:9px;cursor:pointer;font-size:13px;background:#faf8f5;">{{ r.name }}</div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ conditionPicker.noResults }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;padding:14px;font-size:12px;color:#a89f93;">No matches — add it as a custom condition below.</div>
+          </sc-if>
+        </div>
+        <div style="padding:16px 24px 20px;border-top:1px solid #f0ece4;display:flex;gap:8px;">
+          <input type="text" placeholder="Add a custom condition…" value="{{ conditionPicker.customValue }}" onChange="{{ conditionPicker.onCustomChange }}" style="flex:1;padding:10px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:13px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+          <button onClick="{{ conditionPicker.onAddCustom }}" style="padding:10px 18px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Add</button>
+        </div>
+        <div style="padding:0 24px 18px;text-align:right;">
+          <span onClick="{{ conditionPicker.onClose }}" style="font-size:12px;color:#a89f93;cursor:pointer;">Close</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasActivePanel }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(30,26,20,0.4);z-index:310;display:flex;justify-content:flex-end;" onClick="{{ closePanel }}">
+      <div onClick="{{ stopProp }}" style="width:100%;max-width:420px;height:100%;background:#ffffff;overflow-y:auto;animation:ps-slide 0.22s ease;padding:28px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#c99a3f"><path d="M12 4l1.4 4.6L18 10l-4.6 1.4L12 16l-1.4-4.6L6 10l4.6-1.4L12 4z"/></svg>
+            <span style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#8a9a86;">Reference info</span>
+          </div>
+          <button onClick="{{ closePanel }}" style="background:none;border:none;color:#a89f93;cursor:pointer;padding:2px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <h2 style="font-size:22px;font-weight:600;font-family:'Cormorant Garamond',serif;margin:0 0 14px;">{{ activePanel.title }}</h2>
+        <p style="font-size:13.5px;color:#4a453f;line-height:1.65;margin:0 0 20px;">{{ activePanel.blurb }}</p>
+        <div style="margin-bottom:16px;">
+          <div style="font-size:10.5px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#a89f93;margin-bottom:8px;">Commonly favored</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <sc-for list="{{ activePanel.favored }}" as="a" hint-placeholder-count="3">
+              <span style="font-size:11px;padding:4px 11px;border-radius:20px;background:#e8f4ea;color:#3d7a47;font-weight:600;white-space:nowrap;">{{ a }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="margin-bottom:22px;">
+          <div style="font-size:10.5px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#a89f93;margin-bottom:8px;">Often avoided</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <sc-for list="{{ activePanel.avoided }}" as="a" hint-placeholder-count="3">
+              <span style="font-size:11px;padding:4px 11px;border-radius:20px;background:#fdf0eb;color:#d97054;font-weight:600;white-space:nowrap;">{{ a }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:#faf8f5;border:1px solid #e8e2d9;border-radius:10px;padding:14px 16px;">
+          <p style="font-size:11.5px;color:#7a7068;line-height:1.6;margin:0;">This is general educational reference, not a diagnosis. Always recommend a client consult a qualified medical professional for evaluation of any condition or symptom.</p>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showHandoffModal }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(30,26,20,0.55);z-index:320;display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div style="background:#ffffff;border-radius:20px;width:100%;max-width:420px;max-height:86vh;overflow-y:auto;padding:28px 26px;animation:ps-rise 0.2s ease;box-shadow:0 20px 60px rgba(0,0,0,0.25);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div style="font-size:10.5px;letter-spacing:0.8px;text-transform:uppercase;color:#5e8067;font-weight:700;">Substitute Handoff</div>
+          <button onClick="{{ closeHandoff }}" style="background:none;border:none;color:#a89f93;cursor:pointer;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <h2 style="font-size:26px;font-weight:600;font-family:'Cormorant Garamond',serif;margin:0 0 18px;">{{ client.name }}</h2>
+
+        <div style="background:#fdf0eb;border:1px solid #f0c8b8;border-radius:10px;padding:14px 16px;margin-bottom:18px;">
+          <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#d97054;margin-bottom:5px;">Contraindications</div>
+          <div style="font-size:13px;color:#2e2a26;">{{ client.conditionsSummary }}</div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#a89f93;margin-bottom:6px;">Goals</div>
+          <div style="font-size:13px;">{{ client.goals }}</div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#a89f93;margin-bottom:8px;">Recent sessions</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <sc-for list="{{ client.recentSessions }}" as="s" hint-placeholder-count="2">
+              <div style="font-size:12.5px;padding:10px 12px;background:#faf8f5;border-radius:8px;">{{ s.summary }} <span style="color:#a89f93;font-size:11px;">— {{ s.dateLabel }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="margin-bottom:22px;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#a89f93;margin-bottom:6px;">Current plan focus</div>
+          <div style="font-size:13px;">{{ client.currentPlanApparatus }} — {{ client.currentPlanFocusText }}</div>
+        </div>
+        <button onClick="{{ copyHandoffLink }}" style="width:100%;padding:12px;background:#7a9e82;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Copy shareable link</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showNotification }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#2e2a26;color:#fff;padding:13px 22px;border-radius:11px;font-size:13px;z-index:999;">{{ notificationText }}</div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const APPARATUS = ['Reformer','Mat','High Chair','Wunda Chair','Pedi Pull','Foot Corrector','Cadillac','Tower Mat','Spine Corrector','Small Barrel','Ladder Barrel','Wall/Ladder Wall','Dumbbells','Guillotine','Baby Arm Chair','Magic Circle'];
+
+const LEVEL_COLORS = { beginner:{bg:'#e8f4ea',color:'#3d7a47'}, intermediate:{bg:'#fdf0dc',color:'#b8720a'}, advanced:{bg:'#fbe4ee',color:'#b13d78'} };
+const AVATAR_COLORS = { beginner:'#7a9e82', intermediate:'#c99a3f', advanced:'#c0397a' };
+
+const CONDITIONS_LIBRARY = [
+  {name:'Lower back pain', blurb:'Often linked to reduced lumbar segmental control or hip flexor tightness limiting neutral-spine strategies under load.', favored:['Mat','Cadillac'], avoided:['Deep flexion series','Loaded rotation']},
+  {name:'Herniated disc', blurb:'Combined flexion and rotation tends to increase disc loading; extension-biased, traction-friendly work is generally better tolerated.', favored:['Cadillac','Wall/Ladder Wall'], avoided:['Roll Up / Roll Over','Weighted twisting']},
+  {name:'Hip replacement', blurb:'Early post-op precautions commonly limit deep hip flexion, internal rotation and adduction past midline.', favored:['Reformer footwork','Mat bridging'], avoided:['Deep flexion series','Cross-body leg work']},
+  {name:'Shoulder impingement', blurb:'Overhead loading in internal rotation tends to narrow the subacromial space; scapular stability work is usually favored first.', favored:['Magic Circle presses','Scapular stability drills'], avoided:['Push Ups','Overhead end-range reaching']},
+  {name:'Osteoporosis', blurb:'Spinal flexion and rotation under load carry higher fracture risk; extension-biased, weight-bearing strengthening is generally preferred.', favored:['Standing weight-bearing work','Extension series'], avoided:['Roll Up','Saw / Teaser-style flexion']},
+  {name:'Sciatica', blurb:'Prolonged flexion or seated positions can aggravate nerve irritation; extension-based relief positions are often more comfortable.', favored:['Extension-based mat work','Gentle nerve glides'], avoided:['Seated forward folds','Flexed hamstring stretches']},
+  {name:'Knee osteoarthritis', blurb:'Deep knee flexion under load tends to increase joint compression; mid-range, closed-chain work is usually better tolerated.', favored:['Reformer footwork (mid-range)','Cadillac non-weight-bearing work'], avoided:['Deep lunges','High-rep knee flexion']},
+  {name:'Pregnancy (2nd/3rd trimester)', blurb:'Prone and supine positions become less comfortable and less advisable as pregnancy progresses; side-lying and seated supported work is favored.', favored:['Side-lying series','Seated supported work'], avoided:['Prone work','Breath-holding effort']},
+  {name:'Hypermobility (EDS)', blurb:'Joint laxity means end-range stretching offers little benefit and can reduce stability; controlled mid-range work with muscular support is preferred.', favored:['Closed-chain stability work','Controlled mid-range strengthening'], avoided:['End-range circles','Ballistic stretching']},
+  {name:'Carpal tunnel syndrome', blurb:'Sustained weight-bearing through an extended wrist can aggravate median nerve compression; forearm or fist-supported variations are often better tolerated.', favored:['Forearm-support variations','Fist-support plank options'], avoided:['Prolonged flat-palm planks','Extended-wrist push-ups']},
+];
+
+const SYMPTOM_LOCATIONS = ['Lower back','Neck','Shoulder','Hip','Knee','Wrist','Ankle','Other'];
+
+const GOAL_TAGS = {
+  strengthen: {label:'Strengthen', bg:'#7a9e82', color:'#fff'},
+  stretch: {label:'Stretch', bg:'#f0e8dc', color:'#8a7554'},
+  stamina: {label:'Stamina', bg:'#fdf0eb', color:'#d97054'},
+  stability: {label:'Stability', bg:'#c8dcc9', color:'#3f5c47'},
+};
+
+const PLAN_TEMPLATE = [
+  {apparatus:'Reformer', focus:'Footwork & leg alignment'},
+  {apparatus:'Mat', focus:'Core stabilization'},
+  {apparatus:'Cadillac', focus:'Spinal articulation'},
+  {apparatus:'Wunda Chair', focus:'Single-leg strength'},
+  {apparatus:'Reformer', focus:'Full-body integration'},
+  {apparatus:'Spine Corrector', focus:'Extension & posture'},
+  {apparatus:'Mat', focus:'Rotational control'},
+  {apparatus:'Ladder Barrel', focus:'Hip mobility'},
+  {apparatus:'Reformer', focus:'Balance & coordination'},
+  {apparatus:'Magic Circle', focus:'Adductor / abductor strength'},
+  {apparatus:'Cadillac', focus:'Traction & decompression'},
+  {apparatus:'Mat', focus:'Progress review'},
+];
+
+function initials(name){ return (name||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
+function fmtDate(iso){ const d = new Date(iso); return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+function newId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+function seedClients(){
+  return [
+    {
+      id:'cl1', name:'Maya Chen', age:34, experience:'intermediate', sessionLength:50, classesPerWeek:2,
+      goals:'Rebuild core strength post-injury and improve everyday posture at a desk job.',
+      conditions:[{id:'c1', name:'Lower back pain', custom:false}],
+      symptoms:[{id:'s1', date:'2026-06-20', location:'Lower back', description:'Mild ache after long desk days, worse by end of week.'}],
+      currentWeek:5,
+      assessment:{
+        goals:{complete:true, fields:[{label:'Primary goal', value:'Core strength & posture'},{label:'Secondary goal', value:'Stress relief'}]},
+        lifestyle:{complete:true, fields:[{label:'Occupation', value:'Software engineer (desk-based)'},{label:'Activity level', value:'Lightly active — walks 3x/week'},{label:'Sleep quality', value:'Fair, 6-7 hrs'}]},
+        experience:{complete:true, fields:[{label:'Prior Pilates experience', value:'6 months, mostly mat classes'},{label:'Preferred apparatus', value:'Reformer, Mat'}]},
+        contraindications:{complete:false, fields:[{label:'Known conditions', value:'Lower back pain (see Health tab)'},{label:'Movements to avoid', value:'Deep unsupported flexion'}]},
+      },
+      recentSessions:[
+        {date:'2026-06-28', summary:'Reformer footwork + core stabilization', tags:['strengthen','stability']},
+        {date:'2026-06-21', summary:'Mat — spinal articulation focus', tags:['stretch']},
+        {date:'2026-06-14', summary:'Cadillac — supported extension series', tags:['stability','stretch']},
+      ],
+    },
+    {
+      id:'cl2', name:'Robert Kim', age:58, experience:'beginner', sessionLength:40, classesPerWeek:1,
+      goals:'General mobility and fall-prevention strength after hip surgery.',
+      conditions:[{id:'c2', name:'Knee osteoarthritis', custom:false},{id:'c3', name:'Hip replacement', custom:false}],
+      symptoms:[],
+      currentWeek:9,
+      assessment:{
+        goals:{complete:true, fields:[{label:'Primary goal', value:'Fall prevention'},{label:'Secondary goal', value:'General mobility'}]},
+        lifestyle:{complete:true, fields:[{label:'Occupation', value:'Retired'},{label:'Activity level', value:'Sedentary, gardens occasionally'},{label:'Sleep quality', value:'Good'}]},
+        experience:{complete:true, fields:[{label:'Prior Pilates experience', value:'None before this studio'},{label:'Preferred apparatus', value:'Mat, Reformer (seated)'}]},
+        contraindications:{complete:true, fields:[{label:'Known conditions', value:'Hip replacement (2024), knee OA'},{label:'Movements to avoid', value:'Deep hip flexion, cross-body leg work'}]},
+      },
+      recentSessions:[
+        {date:'2026-06-30', summary:'Reformer footwork — safe range', tags:['stability']},
+        {date:'2026-06-23', summary:'Mat — gentle mobility flow', tags:['stretch','stability']},
+      ],
+    },
+    {
+      id:'cl3', name:'Priya Anand', age:29, experience:'advanced', sessionLength:60, classesPerWeek:3,
+      goals:'Performance conditioning and injury prevention for marathon training.',
+      conditions:[],
+      symptoms:[{id:'s2', date:'2026-07-01', location:'Hip', description:'Sharp pinch during deep hip flexion, only on the right side.'}],
+      currentWeek:2,
+      assessment:{
+        goals:{complete:false, fields:[{label:'Primary goal', value:'Performance conditioning'},{label:'Secondary goal', value:'Injury prevention'}]},
+        lifestyle:{complete:false, fields:[{label:'Occupation', value:'Marketing manager'},{label:'Activity level', value:'Very active — runs 5x/week'},{label:'Sleep quality', value:'Good'}]},
+        experience:{complete:false, fields:[{label:'Prior Pilates experience', value:'2 years, reformer-focused'},{label:'Preferred apparatus', value:'Reformer, Wunda Chair'}]},
+        contraindications:{complete:false, fields:[{label:'Known conditions', value:'None on file'},{label:'Movements to avoid', value:'TBD — see symptom log'}]},
+      },
+      recentSessions:[
+        {date:'2026-07-02', summary:'Reformer — power & stamina flow', tags:['stamina','strengthen']},
+        {date:'2026-06-29', summary:'Wunda Chair — single-leg strength', tags:['strengthen']},
+        {date:'2026-06-26', summary:'Mat — mobility & recovery', tags:['stretch']},
+      ],
+    },
+  ];
+}
+
+class Component extends DCLogic {
+  state = {
+    clients: seedClients(),
+    clientView: 'list',
+    selectedClientId: null,
+    profileTab: 'overview',
+    showClientModal: false,
+    editingClientId: null,
+    formData: {name:'', age:'', experience:'beginner', sessionLength:50, classesPerWeek:2, goals:''},
+    conditionPicker: {open:false, search:'', customValue:''},
+    symptomForm: {open:false, description:'', location:'Lower back'},
+    activePanel: null,
+    planEditingWeek: null,
+    planEditDraft: {apparatus:'', focus:''},
+    assessmentExpanded: 'goals',
+    showHandoffModal: false,
+    notification: '',
+  };
+
+  getClient(id){ return this.state.clients.find(c=>c.id===id); }
+  updateClient(id, patch){
+    this.setState(s => ({ clients: s.clients.map(c => c.id===id ? {...c, ...patch} : c) }));
+  }
+  showNotif(msg){
+    clearTimeout(this._t);
+    this.setState({notification:msg});
+    this._t = setTimeout(()=>this.setState({notification:''}), 2200);
+  }
+
+  backToList(){ this.setState({ clientView:'list' }); }
+  openProfile(id){ this.setState({ clientView:'profile', selectedClientId:id, profileTab:'overview' }); }
+  setProfileTab(tab){ this.setState({ profileTab: tab }); }
+
+  openNewClient(){ this.setState({ showClientModal:true, editingClientId:null, formData:{name:'', age:'', experience:'beginner', sessionLength:50, classesPerWeek:2, goals:''} }); }
+  openEditClient(){
+    const c = this.getClient(this.state.selectedClientId);
+    this.setState({ showClientModal:true, editingClientId:c.id, formData:{name:c.name, age:c.age, experience:c.experience, sessionLength:c.sessionLength, classesPerWeek:c.classesPerWeek, goals:c.goals} });
+  }
+  closeClientModal(){ this.setState({ showClientModal:false }); }
+  setFormField(field, transform){
+    return (e) => {
+      const raw = e && e.target ? e.target.value : e;
+      const value = transform ? transform(raw) : raw;
+      this.setState(s => ({ formData: {...s.formData, [field]: value} }));
+    };
+  }
+  saveClient(){
+    const fd = this.state.formData;
+    if(!fd.name || !fd.name.trim()){ return; }
+    if(this.state.editingClientId){
+      this.updateClient(this.state.editingClientId, {...fd, age:parseInt(fd.age)||fd.age, sessionLength:parseInt(fd.sessionLength), classesPerWeek:parseInt(fd.classesPerWeek)});
+      this.showNotif('Client updated');
+    } else {
+      const c = { id:newId(), ...fd, age:parseInt(fd.age)||fd.age, sessionLength:parseInt(fd.sessionLength), classesPerWeek:parseInt(fd.classesPerWeek), conditions:[], symptoms:[], currentWeek:1,
+        assessment:{ goals:{complete:false,fields:[{label:'Primary goal',value:fd.goals||'—'}]}, lifestyle:{complete:false,fields:[{label:'Occupation',value:'—'}]}, experience:{complete:false,fields:[{label:'Prior Pilates experience',value:'—'}]}, contraindications:{complete:false,fields:[{label:'Known conditions',value:'None on file'}]} },
+        recentSessions:[] };
+      this.setState(s => ({ clients:[...s.clients, c] }));
+      this.showNotif('Client added');
+    }
+    this.setState({ showClientModal:false });
+  }
+  deleteClient(){
+    if(!window.confirm('Delete this client?')) return;
+    const id = this.state.selectedClientId;
+    this.setState(s => ({ clients: s.clients.filter(c=>c.id!==id), clientView:'list' }));
+    this.showNotif('Client deleted');
+  }
+
+  openConditionPicker(){ this.setState({ conditionPicker: {open:true, search:'', customValue:''} }); }
+  closeConditionPicker(){ this.setState(s => ({ conditionPicker: {...s.conditionPicker, open:false} })); }
+  addCondition(name, custom){
+    const client = this.getClient(this.state.selectedClientId);
+    const cond = { id:newId(), name, custom: !!custom };
+    this.updateClient(client.id, { conditions: [...client.conditions, cond] });
+    this.setState(s => ({ conditionPicker: {...s.conditionPicker, open:false} }));
+    this.showNotif('Condition added');
+  }
+  removeCondition(condId){
+    const client = this.getClient(this.state.selectedClientId);
+    this.updateClient(client.id, { conditions: client.conditions.filter(c=>c.id!==condId) });
+  }
+
+  openSymptomForm(){ this.setState({ symptomForm: {open:true, description:'', location:'Lower back'} }); }
+  cancelSymptomForm(){ this.setState(s => ({ symptomForm: {...s.symptomForm, open:false} })); }
+  saveSymptom(){
+    const client = this.getClient(this.state.selectedClientId);
+    const f = this.state.symptomForm;
+    if(!f.description.trim()) return;
+    const sym = { id:newId(), date: new Date().toISOString().slice(0,10), location:f.location, description:f.description };
+    this.updateClient(client.id, { symptoms: [...client.symptoms, sym] });
+    this.setState({ symptomForm: {open:false, description:'', location:'Lower back'} });
+    this.showNotif('Observation logged');
+  }
+
+  openConditionDetail(name){ this.setState({ activePanel: {kind:'condition', name} }); }
+  openSymptomDetail(sym){ this.setState({ activePanel: {kind:'symptom', name:sym.location, description:sym.description, date:sym.date} }); }
+  closePanel(){ this.setState({ activePanel: null }); }
+
+  startEditWeek(n, apparatus, focus){ this.setState({ planEditingWeek:n, planEditDraft:{apparatus, focus} }); }
+  cancelEditWeek(){ this.setState({ planEditingWeek:null }); }
+  saveEditWeek(n){
+    const client = this.getClient(this.state.selectedClientId);
+    const weeks = client.planWeeksOverride ? {...client.planWeeksOverride} : {};
+    weeks[n] = {...this.state.planEditDraft};
+    this.updateClient(client.id, { planWeeksOverride: weeks });
+    this.setState({ planEditingWeek:null });
+    this.showNotif('Week ' + n + ' updated');
+  }
+  extendPlan(){ this.showNotif('Plan extended by 12 weeks'); }
+
+  toggleAssessmentSection(key){
+    this.setState(s => ({ assessmentExpanded: s.assessmentExpanded===key ? null : key }));
+  }
+  toggleSectionComplete(key){
+    const client = this.getClient(this.state.selectedClientId);
+    const assessment = {...client.assessment, [key]: {...client.assessment[key], complete: !client.assessment[key].complete}};
+    this.updateClient(client.id, { assessment });
+  }
+  saveAssessmentLater(){ this.showNotif('Progress saved'); }
+
+  openHandoff(){ this.setState({ showHandoffModal:true }); }
+  closeHandoff(){ this.setState({ showHandoffModal:false }); }
+  copyHandoffLink(){ this.showNotif('Link copied to clipboard'); }
+
+  stopProp(e){ if(e && e.stopPropagation) e.stopPropagation(); }
+
+  renderVals(){
+    const st = this.state;
+    const client = st.selectedClientId ? this.getClient(st.selectedClientId) : null;
+
+    const clientsList = st.clients.map(c => {
+      const lvl = LEVEL_COLORS[c.experience] || LEVEL_COLORS.beginner;
+      return {
+        id:c.id, name:c.name, initials: initials(c.name), avatarBg: AVATAR_COLORS[c.experience]||AVATAR_COLORS.beginner,
+        age:c.age, experience:c.experience, expBg:lvl.bg, expColor:lvl.color,
+        sessionLength:c.sessionLength, classesPerWeek:c.classesPerWeek,
+        hasConditions: c.conditions.length>0, conditionLabel: c.conditions.length + (c.conditions.length===1?' condition':' conditions'),
+        onClick: () => this.openProfile(c.id),
+      };
+    });
+
+    let clientVals = {};
+    if(client){
+      const planWeeks = PLAN_TEMPLATE.map((w,i) => {
+        const n = i+1;
+        const override = client.planWeeksOverride && client.planWeeksOverride[n];
+        const apparatus = override ? override.apparatus : w.apparatus;
+        const focus = override ? override.focus : w.focus;
+        const isEditing = st.planEditingWeek === n;
+        let rowBg = '#ffffff', rowBorder = '#e8e2d9', rowOpacity = '0.6', statusLabel = '';
+        if(n < client.currentWeek){ rowOpacity='0.5'; statusLabel = 'Done'; }
+        else if(n === client.currentWeek){ rowBg='#eef4ec'; rowBorder='#7a9e82'; rowOpacity='1'; statusLabel='Current'; }
+        else { rowOpacity='0.75'; statusLabel=''; }
+        return {
+          n, apparatus, focus, isEditing,
+          rowBg, rowBorder, rowOpacity, statusLabel,
+          editApparatus: isEditing ? st.planEditDraft.apparatus : apparatus,
+          editFocus: isEditing ? st.planEditDraft.focus : focus,
+          onEdit: () => this.startEditWeek(n, apparatus, focus),
+          onCancelEdit: () => this.cancelEditWeek(),
+          onSaveEdit: () => this.saveEditWeek(n),
+          onApparatusChange: (e) => this.setState({planEditDraft:{...this.state.planEditDraft, apparatus:e.target.value}}),
+          onFocusChange: (e) => this.setState({planEditDraft:{...this.state.planEditDraft, focus:e.target.value}}),
+        };
+      });
+
+      const assessmentKeys = ['goals','lifestyle','experience','contraindications'];
+      const assessmentLabels = {goals:'Goals', lifestyle:'Lifestyle', experience:'Pilates Experience', contraindications:'Contraindications'};
+      const completedCount = assessmentKeys.filter(k => client.assessment[k].complete).length;
+      const assessmentSections = assessmentKeys.map(k => {
+        const sec = client.assessment[k];
+        return {
+          key:k, label:assessmentLabels[k], complete:sec.complete, fields:sec.fields,
+          badgeBg: sec.complete ? '#e8f4ea' : '#fdf0eb', badgeColor: sec.complete ? '#3d7a47' : '#d97054',
+          badgeLabel: sec.complete ? 'Complete' : 'In progress',
+          trackColor: sec.complete ? '#7a9e82' : '#e8e2d9', thumbLeft: sec.complete ? '19px' : '3px',
+          expanded: st.assessmentExpanded===k, chevronRotate: st.assessmentExpanded===k ? 'rotate(180deg)' : 'rotate(0deg)',
+          onToggle: () => this.toggleAssessmentSection(k),
+          onToggleComplete: () => this.toggleSectionComplete(k),
+        };
+      });
+
+      const currentTpl = PLAN_TEMPLATE[Math.min(client.currentWeek-1, 11)];
+      const currentOverride = client.planWeeksOverride && client.planWeeksOverride[client.currentWeek];
+
+      clientVals = {
+        client: {
+          id:client.id, name:client.name, initials: initials(client.name), avatarBg: AVATAR_COLORS[client.experience]||AVATAR_COLORS.beginner,
+          age:client.age, experience:client.experience,
+          sessionLength:client.sessionLength, classesPerWeek:client.classesPerWeek, goals:client.goals,
+          hasConditions: client.conditions.length>0,
+          conditions: client.conditions.map(cd => ({ id:cd.id, name:cd.name, custom:cd.custom, onOpen: () => this.openConditionDetail(cd.name), onRemove: (e)=>{ this.stopProp(e); this.removeCondition(cd.id); } })),
+          conditionsSummary: client.conditions.length ? client.conditions.map(c=>c.name).join(', ') : 'None on file',
+          hasSymptoms: client.symptoms.length>0,
+          symptoms: client.symptoms.map(s => ({ id:s.id, location:s.location, description:s.description, dateLabel:fmtDate(s.date), onOpen: () => this.openSymptomDetail(s) })),
+          currentWeek: client.currentWeek,
+          currentPlanApparatus: currentOverride ? currentOverride.apparatus : (currentTpl ? currentTpl.apparatus : ''),
+          currentPlanFocusText: currentOverride ? currentOverride.focus : (currentTpl ? currentTpl.focus : ''),
+          recentSessions: client.recentSessions.map(s => ({ dateLabel: fmtDate(s.date), summary:s.summary, tags: s.tags.map(t => ({label: GOAL_TAGS[t].label, bg: GOAL_TAGS[t].bg, color: GOAL_TAGS[t].color})) })),
+        },
+        planWeeks,
+        planEndingSoon: client.currentWeek >= 10,
+        weeksRemaining: 12 - client.currentWeek,
+        assessmentSections,
+        assessmentProgressLabel: completedCount + ' of 4 sections complete',
+        assessmentProgressPct: Math.round((completedCount/4)*100) + '%',
+      };
+    }
+
+    const search = (st.conditionPicker.search||'').toLowerCase();
+    const existingNames = client ? client.conditions.map(c=>c.name) : [];
+    const filteredConditions = CONDITIONS_LIBRARY.filter(c => !existingNames.includes(c.name) && c.name.toLowerCase().includes(search));
+    const conditionPicker = {
+      open: st.conditionPicker.open,
+      search: st.conditionPicker.search,
+      customValue: st.conditionPicker.customValue,
+      onSearchChange: (e) => this.setState(s=>({conditionPicker:{...s.conditionPicker, search:e.target.value}})),
+      onCustomChange: (e) => this.setState(s=>({conditionPicker:{...s.conditionPicker, customValue:e.target.value}})),
+      onAddCustom: () => { if(this.state.conditionPicker.customValue.trim()) this.addCondition(this.state.conditionPicker.customValue.trim(), true); },
+      onClose: () => this.closeConditionPicker(),
+      noResults: filteredConditions.length===0,
+      results: filteredConditions.map(c => ({ name:c.name, onAdd: () => this.addCondition(c.name, false) })),
+    };
+
+    const symptomForm = {
+      open: st.symptomForm.open,
+      description: st.symptomForm.description,
+      location: st.symptomForm.location,
+      onDescChange: (e) => this.setState(s=>({symptomForm:{...s.symptomForm, description:e.target.value}})),
+      onLocationChange: (e) => this.setState(s=>({symptomForm:{...s.symptomForm, location:e.target.value}})),
+      onSave: () => this.saveSymptom(),
+      onCancel: () => this.cancelSymptomForm(),
+    };
+
+    let activePanel = null, hasActivePanel = false;
+    if(st.activePanel){
+      hasActivePanel = true;
+      if(st.activePanel.kind==='condition'){
+        const c = CONDITIONS_LIBRARY.find(x=>x.name===st.activePanel.name);
+        activePanel = c ? { title:c.name, blurb:c.blurb, favored:c.favored, avoided:c.avoided } : { title:st.activePanel.name, blurb:'Custom condition — no standard reference on file. Use clinical judgment and client-reported information.', favored:[], avoided:[] };
+      } else {
+        const loc = (st.activePanel.name||'').toLowerCase();
+        const match = CONDITIONS_LIBRARY.find(c => c.name.toLowerCase().includes(loc));
+        activePanel = {
+          title: st.activePanel.name + ' — ' + fmtDate(st.activePanel.date),
+          blurb: 'Observed: "' + st.activePanel.description + '". ' + (match ? match.blurb : 'General reference: monitor how this presents during loaded vs. unloaded movement, and note any consistent pattern across sessions.'),
+          favored: match ? match.favored : ['Mobility work in pain-free range'],
+          avoided: match ? match.avoided : ['Loading into the aggravating range'],
+        };
+      }
+    }
+
+    const profileTabs = [
+      {value:'overview', label:'Overview'}, {value:'health', label:'Health'}, {value:'plan', label:'3-Month Plan'},
+      {value:'assessment', label:'Assessment'}, {value:'handoff', label:'Handoff'},
+    ].map(t => ({ ...t, active: st.profileTab===t.value, onClick: () => this.setProfileTab(t.value) }));
+
+    return {
+      isListView: st.clientView==='list',
+      isProfileView: st.clientView==='profile',
+      clientsList,
+      openNewClient: this.openNewClient.bind(this),
+      backToList: this.backToList.bind(this),
+      openEditClient: this.openEditClient.bind(this),
+      deleteClientAction: this.deleteClient.bind(this),
+      profileTabs,
+      isOverviewTab: st.profileTab==='overview',
+      isHealthTab: st.profileTab==='health',
+      isPlanTab: st.profileTab==='plan',
+      isAssessmentTab: st.profileTab==='assessment',
+      isHandoffTab: st.profileTab==='handoff',
+      ...clientVals,
+
+      apparatusOptions: APPARATUS,
+      symptomLocationOptions: SYMPTOM_LOCATIONS,
+      cpwOptions: [1,2,3,4,5],
+
+      showClientModal: st.showClientModal,
+      clientModalTitle: st.editingClientId ? 'Edit client' : 'New client',
+      formData: st.formData,
+      onFormNameChange: this.setFormField('name'),
+      onFormAgeChange: this.setFormField('age'),
+      onFormExperienceChange: this.setFormField('experience'),
+      onFormLenChange: this.setFormField('sessionLength', v=>parseInt(v)),
+      onFormCpwChange: this.setFormField('classesPerWeek', v=>parseInt(v)),
+      onFormGoalsChange: this.setFormField('goals'),
+      closeClientModal: this.closeClientModal.bind(this),
+      saveClientAction: this.saveClient.bind(this),
+
+      conditionPicker,
+      openConditionPicker: this.openConditionPicker.bind(this),
+      symptomForm,
+      openSymptomForm: this.openSymptomForm.bind(this),
+
+      hasActivePanel, activePanel,
+      closePanel: this.closePanel.bind(this),
+      stopProp: this.stopProp.bind(this),
+
+      extendPlanAction: this.extendPlan.bind(this),
+
+      saveAssessmentLater: this.saveAssessmentLater.bind(this),
+
+      showHandoffModal: st.showHandoffModal,
+      openHandoff: this.openHandoff.bind(this),
+      closeHandoff: this.closeHandoff.bind(this),
+      copyHandoffLink: this.copyHandoffLink.bind(this),
+
+      showNotification: !!st.notification,
+      notificationText: st.notification,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

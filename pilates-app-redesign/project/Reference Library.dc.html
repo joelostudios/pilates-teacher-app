@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@keyframes ps-rise { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+* { box-sizing:border-box; }
+body { margin:0; }
+::placeholder { color:#a89f93; }
+input:focus { outline:none; }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#faf8f5;color:#2e2a26;font-family:'Inter',sans-serif;display:flex;">
+
+  <aside style="width:246px;flex-shrink:0;background:#3f5c47;display:flex;flex-direction:column;padding:26px 18px;position:sticky;top:0;height:100vh;">
+    <a href="Clients.dc.html" style="display:flex;align-items:center;gap:10px;padding:0 8px;margin-bottom:30px;text-decoration:none;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d7e8d4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c0-6 4-10 10-10 1 8-3 14-10 14-3 0-4-2-4-4z"/><path d="M6 18C10 14 14 10 18 6"/></svg>
+      <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;color:#f7f4ee;letter-spacing:0.3px;">Pilates Studio</span>
+    </a>
+    <div style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#a8c2a3;padding:0 10px;margin-bottom:8px;">Studio</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;">
+      <a href="Clients.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>
+        Clients
+      </a>
+      <a href="Session Builder.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="4" rx="1.5"/><path d="M4 10V8a2 2 0 0 1 2-2h1M20 10V8a2 2 0 0 0-2-2h-1M4 14v2a2 2 0 0 0 2 2h1M20 14v2a2 2 0 0 1-2 2h-1"/></svg>
+        Session Builder
+      </a>
+      <a href="Class Builder.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        Class Builder
+      </a>
+      <a href="Reference Library.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.14);color:#f7f4ee;font-size:13.5px;font-weight:600;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5z"/><path d="M20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/></svg>
+        Reference Library
+      </a>
+    </nav>
+    <div style="flex:1;"></div>
+    <button style="display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:11px;border:1px solid rgba(255,255,255,0.16);background:transparent;color:#d7e0d4;font-size:12.5px;cursor:pointer;font-family:inherit;">Log out</button>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:44px 52px 100px;">
+    <div style="max-width:920px;margin:0 auto;">
+
+      <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:14px;">
+          <h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;margin:0;">Reference Library</h1>
+          <button onClick="{{ uploadPrompt }}" style="padding:9px 18px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">+ Upload Manual</button>
+        </div>
+        <p style="color:#7a7068;font-size:13.5px;margin:8px 0 22px;max-width:560px;">Classical references, sequencing guides and studio notes — search across everything you've uploaded.</p>
+
+        <div style="position:relative;margin-bottom:22px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a89f93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg>
+          <input type="text" placeholder="Search titles, sources, or content…" value="{{ search }}" onChange="{{ onSearchChange }}" style="width:100%;padding:13px 16px 13px 42px;border:1px solid #e8e2d9;border-radius:12px;font-size:14px;font-family:inherit;background:#ffffff;color:#2e2a26;"/>
+        </div>
+
+        <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <sc-for list="{{ docs }}" as="d" hint-placeholder-count="6">
+              <div onClick="{{ d.onOpen }}" style="display:flex;gap:16px;padding:18px 20px;background:#ffffff;border:1px solid #e8e2d9;border-radius:14px;cursor:pointer;">
+                <div style="width:40px;height:40px;border-radius:10px;background:#f0e8dc;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a7554" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/></svg>
+                </div>
+                <div style="min-width:0;flex:1;">
+                  <div style="font-size:16px;font-weight:600;font-family:'Cormorant Garamond',serif;">{{ d.title }}</div>
+                  <div style="font-size:11.5px;color:#7a7068;margin:3px 0 8px;">{{ d.source }} · {{ d.dateLabel }}</div>
+                  <p style="font-size:12.5px;color:#4a453f;margin:0;line-height:1.5;">{{ d.excerpt }}</p>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ !hasResults }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:50px 24px;background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;">
+            <div style="font-size:14px;color:#7a7068;margin-bottom:4px;">No matches for "{{ search }}"</div>
+            <div style="font-size:12.5px;color:#a89f93;">Try a broader term, or browse all documents.</div>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ isViewer }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#7a7068;margin-bottom:20px;">
+          <span onClick="{{ backToList }}" style="cursor:pointer;color:#5e8067;">Reference Library</span>
+          <span>›</span>
+          <span>{{ activeDoc.title }}</span>
+        </div>
+        <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:18px;padding:40px 48px;max-width:720px;margin:0 auto;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#8a9a86;margin-bottom:10px;">{{ activeDoc.source }} · {{ activeDoc.dateLabel }}</div>
+          <h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;margin:0 0 24px;line-height:1.2;">{{ activeDoc.title }}</h1>
+          <sc-for list="{{ activeDoc.sections }}" as="sec" hint-placeholder-count="3">
+            <div style="margin-bottom:22px;">
+              <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:18px;margin:0 0 8px;color:#3f5c47;">{{ sec.heading }}</h3>
+              <p style="font-size:14px;line-height:1.75;color:#3a352e;margin:0;">{{ sec.content }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+    </div>
+  </main>
+
+  <sc-if value="{{ showNotification }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#2e2a26;color:#fff;padding:13px 22px;border-radius:11px;font-size:13px;z-index:999;">{{ notificationText }}</div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const DOCS = [
+  { id:'d1', title:'Return to Life Through Contrology', source:'Joseph H. Pilates, 1945', date:'1945-01-01',
+    excerpt:'The foundational text describing the original method and its philosophy of whole-body conditioning through controlled movement.',
+    sections:[
+      {heading:'Contrology Defined', content:'Contrology is the complete coordination of body, mind and spirit. Through Contrology you first purposefully acquire complete control of your own body and then through proper repetition of its exercises you gradually and progressively acquire that natural rhythm and coordination associated with all your subconscious activities.'},
+      {heading:'The Powerhouse', content:'Every exercise in the original sequence is powered from the center of the body — the abdomen, lower back and hips. This "powerhouse" is engaged first, before any limb movement is initiated, and remains active throughout.'},
+      {heading:'Breath as Instruction', content:'Breathing is co-ordinated in such a way as to reeducate the lungs and thereby increase their capacity. Full exhalation is emphasized at the point of greatest exertion in nearly every original exercise.'},
+    ]},
+  { id:'d2', title:'Classical Mat Order Reference', source:'Studio sequencing guide', date:'2024-03-10',
+    excerpt:'A quick-reference for the traditional order of the 34 classical mat exercises, from The Hundred through Push Up.',
+    sections:[
+      {heading:'Why Order Matters', content:'The classical sequence builds heat and connection to the powerhouse early, then progressively challenges spinal articulation, rotation, and finally standing integration — each exercise prepares the body for the demand of the next.'},
+      {heading:'Opening Series', content:'The Hundred, Roll Up, Roll Over, Single Leg Circles, Rolling Like a Ball, and the full abdominal series form the opening block, establishing core control before any extension or side-lying work begins.'},
+      {heading:'Closing Series', content:'Side Kick Series, Teaser, Hip Circles, Swimming, and the standing/kneeling finishers (Seal, Push Up) close the sequence, integrating the whole body after the more isolated earlier work.'},
+    ]},
+  { id:'d3', title:'Reformer Repertoire Guide', source:'Studio equipment notes', date:'2024-06-02',
+    excerpt:'Progressions from footwork through advanced reformer exercises, organized by spring tension and carriage control demand.',
+    sections:[
+      {heading:'Footwork Foundations', content:'Footwork opens nearly every reformer session: parallel, V-position, and heels-together variations build the leg and pelvic control needed for everything that follows on the carriage.'},
+      {heading:'Carriage Control', content:'As exercises move from footwork into full-body work — Elephant, Long Stretch, Stomach Massage — the demand shifts from leg strength to controlling the carriage itself with the whole body.'},
+      {heading:'Advanced Repertoire', content:'Teaser on Reformer, Rowing sequences, and Backstroke require both the strength and the carriage control built in earlier stages, and are typically reserved for intermediate-2 and advanced clients.'},
+    ]},
+  { id:'d4', title:'Pilates Anatomy Notes', source:'Instructor training notes', date:'2023-11-18',
+    excerpt:'Muscle engagement patterns and movement mechanics behind common cues like "scoop," "zip up," and "lengthen through the crown."',
+    sections:[
+      {heading:'The Scoop', content:'Cueing a client to "scoop" the abdominals refers to drawing the transverse abdominis inward and the pelvic floor upward — a co-contraction that stabilizes the lumbar spine before movement begins.'},
+      {heading:'Neutral vs Imprint', content:'Neutral spine preserves the natural lumbar curve; imprint flattens the low back into the mat by posteriorly tilting the pelvis. Choosing between them changes which muscles are asked to stabilize the pelvis.'},
+      {heading:'Scapular Stability', content:'"Zip up and hollow" cues engage the lower trapezius and serratus anterior to depress and stabilize the shoulder blades, protecting the shoulder joint during arm-loaded work like Swimming or Leg Pull Front.'},
+    ]},
+  { id:'d5', title:'Client Intake Best Practices', source:'Studio operations handbook', date:'2025-01-22',
+    excerpt:'Guidance for structuring a first-session intake so it feels thorough without overwhelming a new client.',
+    sections:[
+      {heading:'Lead With Goals', content:'Opening the assessment with goals rather than health history sets a positive tone and gives context for every question that follows.'},
+      {heading:'Sectioned, Not Long', content:'Breaking the intake into visible sections — Goals, Lifestyle, Experience, Contraindications — with a saved progress indicator makes the process feel manageable and resumable.'},
+      {heading:'Contraindications Last', content:'Placing health and injury questions after rapport has been built tends to produce more complete, candid answers than leading with them.'},
+    ]},
+  { id:'d6', title:'Injury Modification Handbook', source:'Studio safety reference', date:'2024-09-05',
+    excerpt:'Common modifications for typical contraindications, organized by movement pattern rather than by diagnosis.',
+    sections:[
+      {heading:'Flexion-Sensitive Presentations', content:'For clients with disc-related or osteoporosis precautions, replace deep flexion series (Roll Up, Roll Over, Teaser) with extension-biased or neutral-spine alternatives that achieve a similar training effect.'},
+      {heading:'Hip-Precaution Presentations', content:'Post-surgical hip precautions typically rule out deep flexion, internal rotation and cross-body adduction — footwork in a safe range and side-lying work outside the precaution zone remain effective substitutes.'},
+      {heading:'General Principle', content:'Modify the demand, not the intention: the goal of an exercise (e.g. hip stability, spinal articulation) can almost always be preserved with a different apparatus or range of motion.'},
+    ]},
+];
+
+function fmtDate(iso){ const d = new Date(iso); return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+
+class Component extends DCLogic {
+  state = { screen:'list', search:'', activeDocId:null, notification:'' };
+
+  showNotif(msg){ clearTimeout(this._t); this.setState({notification:msg}); this._t=setTimeout(()=>this.setState({notification:''}),2200); }
+
+  onSearchChange(e){ this.setState({ search: e.target.value }); }
+  openDoc(id){ this.setState({ screen:'viewer', activeDocId:id }); }
+  backToList(){ this.setState({ screen:'list' }); }
+  uploadPrompt(){ this.showNotif('Upload flow coming soon'); }
+
+  renderVals(){
+    const st = this.state;
+    const q = st.search.toLowerCase();
+    const filtered = DOCS.filter(d => !q || d.title.toLowerCase().includes(q) || d.source.toLowerCase().includes(q) || d.excerpt.toLowerCase().includes(q));
+    const docs = filtered.map(d => ({ id:d.id, title:d.title, source:d.source, dateLabel:fmtDate(d.date), excerpt:d.excerpt, onOpen: () => this.openDoc(d.id) }));
+
+    let activeDoc = null;
+    if(st.activeDocId){
+      const d = DOCS.find(x=>x.id===st.activeDocId);
+      if(d) activeDoc = { title:d.title, source:d.source, dateLabel:fmtDate(d.date), sections:d.sections };
+    }
+
+    return {
+      isList: st.screen==='list',
+      isViewer: st.screen==='viewer',
+      search: st.search,
+      onSearchChange: this.onSearchChange.bind(this),
+      hasResults: docs.length>0,
+      docs,
+      uploadPrompt: this.uploadPrompt.bind(this),
+      activeDoc,
+      backToList: this.backToList.bind(this),
+      showNotification: !!st.notification,
+      notificationText: st.notification,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@keyframes ps-rise { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+* { box-sizing:border-box; }
+body { margin:0; }
+::placeholder { color:#a89f93; }
+input:focus, textarea:focus, select:focus { outline:none; }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#faf8f5;color:#2e2a26;font-family:'Inter',sans-serif;display:flex;">
+
+  <aside style="width:246px;flex-shrink:0;background:#3f5c47;display:flex;flex-direction:column;padding:26px 18px;position:sticky;top:0;height:100vh;">
+    <a href="Clients.dc.html" style="display:flex;align-items:center;gap:10px;padding:0 8px;margin-bottom:30px;text-decoration:none;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d7e8d4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c0-6 4-10 10-10 1 8-3 14-10 14-3 0-4-2-4-4z"/><path d="M6 18C10 14 14 10 18 6"/></svg>
+      <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;color:#f7f4ee;letter-spacing:0.3px;">Pilates Studio</span>
+    </a>
+    <div style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#a8c2a3;padding:0 10px;margin-bottom:8px;">Studio</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;">
+      <a href="Clients.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>
+        Clients
+      </a>
+      <a href="Session Builder.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="4" rx="1.5"/><path d="M4 10V8a2 2 0 0 1 2-2h1M20 10V8a2 2 0 0 0-2-2h-1M4 14v2a2 2 0 0 0 2 2h1M20 14v2a2 2 0 0 1-2 2h-1"/></svg>
+        Session Builder
+      </a>
+      <a href="Class Builder.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.14);color:#f7f4ee;font-size:13.5px;font-weight:600;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        Class Builder
+      </a>
+      <a href="Reference Library.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5z"/><path d="M20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/></svg>
+        Reference Library
+      </a>
+    </nav>
+    <div style="flex:1;"></div>
+    <button style="display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:11px;border:1px solid rgba(255,255,255,0.16);background:transparent;color:#d7e0d4;font-size:12.5px;cursor:pointer;font-family:inherit;">Log out</button>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:44px 52px 100px;">
+    <div style="max-width:980px;margin:0 auto;">
+
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#7a7068;margin-bottom:20px;">
+        <span onClick="{{ goToThemes }}" style="cursor:pointer;color:{{ crumbColor }};">Class Builder</span>
+        <sc-if value="{{ showCrumbTail }}" hint-placeholder-val="{{ false }}">
+          <span>›</span><span>{{ crumbTail }}</span>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ isThemes }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:14px;">
+          <h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;margin:0;">Group &amp; Barre Classes</h1>
+          <button onClick="{{ goToLibrary }}" style="padding:9px 18px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">Class Library ({{ libraryCount }})</button>
+        </div>
+        <p style="color:#7a7068;font-size:13.5px;margin:8px 0 26px;max-width:560px;">Pick a theme to generate a starting structure — then reorder, swap, or add movements to make it yours.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+          <div onClick="{{ theme1.onSelect }}" style="background:#ffffff;border:1px solid #e8e2d9;border-radius:18px;padding:26px 20px;cursor:pointer;text-align:center;">
+            <div style="width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;background:#eaf1e9;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5e8067" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>
+            </div>
+            <div style="font-size:17px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:6px;">{{ theme1.name }}</div>
+            <p style="font-size:11.5px;color:#7a7068;margin:0;line-height:1.5;">{{ theme1.desc }}</p>
+          </div>
+          <div onClick="{{ theme2.onSelect }}" style="background:#ffffff;border:1px solid #e8e2d9;border-radius:18px;padding:26px 20px;cursor:pointer;text-align:center;">
+            <div style="width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;background:#f0e8dc;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a7554" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c2-6 4 6 6 0s4-6 6 0 4-6 6 0"/></svg>
+            </div>
+            <div style="font-size:17px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:6px;">{{ theme2.name }}</div>
+            <p style="font-size:11.5px;color:#7a7068;margin:0;line-height:1.5;">{{ theme2.desc }}</p>
+          </div>
+          <div onClick="{{ theme3.onSelect }}" style="background:#ffffff;border:1px solid #e8e2d9;border-radius:18px;padding:26px 20px;cursor:pointer;text-align:center;">
+            <div style="width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;background:#fbe4ee;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0397a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6M15 12h6M9 12l-2-2m2 2l-2 2M15 12l2-2m-2 2l2 2"/></svg>
+            </div>
+            <div style="font-size:17px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:6px;">{{ theme3.name }}</div>
+            <p style="font-size:11.5px;color:#7a7068;margin:0;line-height:1.5;">{{ theme3.desc }}</p>
+          </div>
+          <div onClick="{{ theme4.onSelect }}" style="background:#ffffff;border:1px solid #e8e2d9;border-radius:18px;padding:26px 20px;cursor:pointer;text-align:center;">
+            <div style="width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;background:#fdf0eb;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97054" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>
+            </div>
+            <div style="font-size:17px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:6px;">{{ theme4.name }}</div>
+            <p style="font-size:11.5px;color:#7a7068;margin:0;line-height:1.5;">{{ theme4.desc }}</p>
+          </div>
+          <div onClick="{{ theme5.onSelect }}" style="background:#ffffff;border:1px solid #e8e2d9;border-radius:18px;padding:26px 20px;cursor:pointer;text-align:center;">
+            <div style="width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;background:#faf1dc;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c99a3f" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18"/><circle cx="12" cy="7" r="1" fill="#c99a3f"/><circle cx="12" cy="12" r="1" fill="#c99a3f"/><circle cx="12" cy="17" r="1" fill="#c99a3f"/></svg>
+            </div>
+            <div style="font-size:17px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:6px;">{{ theme5.name }}</div>
+            <p style="font-size:11.5px;color:#7a7068;margin:0;line-height:1.5;">{{ theme5.desc }}</p>
+          </div>
+          <div onClick="{{ theme6.onSelect }}" style="background:#ffffff;border:1px solid #e8e2d9;border-radius:18px;padding:26px 20px;cursor:pointer;text-align:center;">
+            <div style="width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;background:#f7e6df;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#b6604a"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+            </div>
+            <div style="font-size:17px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:6px;">{{ theme6.name }}</div>
+            <p style="font-size:11.5px;color:#7a7068;margin:0;line-height:1.5;">{{ theme6.desc }}</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isClass }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:14px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:{{ themeAccent }};margin-bottom:4px;">{{ themeName }}</div>
+            <h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;margin:0;">{{ classNameDisplay }}</h1>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button onClick="{{ revertToSuggested }}" style="padding:9px 16px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">↺ Revert to suggested</button>
+            <button onClick="{{ openSaveModal }}" style="padding:9px 18px;background:#7a9e82;color:#fff;border:none;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">Save to Library</button>
+          </div>
+        </div>
+        <sc-if value="{{ isEdited }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:11.5px;color:#8a7554;margin-bottom:16px;">✎ Edited from the suggested structure</div>
+        </sc-if>
+        <sc-if value="{{ !isEdited }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size:11.5px;color:#7a9e82;margin-bottom:16px;">✨ Suggested structure — reorder, swap or add to make it yours</div>
+        </sc-if>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <sc-for list="{{ classExercises }}" as="ex" hint-placeholder-count="8">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#ffffff;border:1px solid #e8e2d9;border-radius:12px;">
+              <span style="font-size:12px;color:#a89f93;width:20px;flex-shrink:0;">{{ ex.n }}</span>
+              <span style="flex:1;font-size:13.5px;font-weight:500;">{{ ex.name }}</span>
+              <div style="display:flex;gap:2px;flex-shrink:0;">
+                <sc-if value="{{ ex.canUp }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ ex.onUp }}" style="background:none;border:none;color:#7a7068;cursor:pointer;padding:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></button>
+                </sc-if>
+                <sc-if value="{{ ex.canDown }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ ex.onDown }}" style="background:none;border:none;color:#7a7068;cursor:pointer;padding:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                </sc-if>
+                <button onClick="{{ ex.onRemove }}" style="background:none;border:none;color:#a89f93;cursor:pointer;padding:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ showAddPanel }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#f3efe9;border-radius:12px;padding:14px;margin-top:12px;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
+            <sc-for list="{{ addPanelOptions }}" as="op" hint-placeholder-count="6">
+              <div onClick="{{ op.onAdd }}" style="padding:9px 12px;border-radius:8px;cursor:pointer;font-size:12.5px;background:#ffffff;">{{ op.name }}</div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <button onClick="{{ toggleAddPanel }}" style="margin-top:12px;padding:10px 18px;background:none;border:1.5px dashed #d8cdbb;color:#8a7554;border-radius:12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;">{{ addPanelLabel }}</button>
+      </sc-if>
+
+      <sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ false }}">
+        <h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;margin:0 0 22px;">Class Library</h1>
+        <sc-if value="{{ hasLibrary }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <sc-for list="{{ libraryClasses }}" as="lc" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#ffffff;border:1px solid #e8e2d9;border-radius:14px;flex-wrap:wrap;gap:12px;">
+                <div>
+                  <div style="font-size:16px;font-weight:600;font-family:'Cormorant Garamond',serif;">{{ lc.name }}</div>
+                  <div style="font-size:11.5px;color:#7a7068;margin-top:3px;">{{ lc.themeName }} · Last used {{ lc.lastUsedLabel }} · {{ lc.exerciseCount }} movements</div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button onClick="{{ lc.onOpen }}" style="padding:8px 15px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">Open</button>
+                  <button onClick="{{ lc.onDuplicate }}" style="padding:8px 15px;background:#7a9e82;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">Use as Template</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ !hasLibrary }}" hint-placeholder-val="{{ true }}">
+          <div style="text-align:center;padding:60px 24px;background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;">
+            <div style="font-size:15px;color:#7a7068;margin-bottom:16px;">No saved classes yet</div>
+            <button onClick="{{ goToThemes }}" style="padding:11px 22px;background:#7a9e82;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Pick a Theme</button>
+          </div>
+        </sc-if>
+      </sc-if>
+
+    </div>
+  </main>
+
+  <sc-if value="{{ showSaveModal }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(30,26,20,0.45);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div style="background:#ffffff;border-radius:20px;width:100%;max-width:420px;padding:28px;animation:ps-rise 0.2s ease;">
+        <div style="font-size:20px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:16px;">Save to Library</div>
+        <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Class name</label>
+        <input type="text" value="{{ classNameInput }}" onChange="{{ onClassNameChange }}" placeholder="e.g. Tuesday 6pm Barre" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;margin-bottom:20px;"/>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button onClick="{{ closeSaveModal }}" style="padding:10px 20px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Cancel</button>
+          <button onClick="{{ confirmSaveClass }}" style="padding:10px 22px;background:#7a9e82;color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Save</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showNotification }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#2e2a26;color:#fff;padding:13px 22px;border-radius:11px;font-size:13px;z-index:999;">{{ notificationText }}</div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const THEMES = [
+  {key:'full-body', name:'Full Body Connection', desc:'A balanced flow linking upper and lower body through the powerhouse.', accent:'#5e8067', iconBg:'#eaf1e9',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5e8067" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>',
+    exercises:['The Hundred','Roll Up','Single Leg Circles','Plank to Pike','Swimming','Side Plank Reach','Spine Stretch Forward','Standing Roll Down']},
+  {key:'stretch-strength', name:'Stretch & Strength', desc:'Alternates deep stretching with controlled strengthening work.', accent:'#8a7554', iconBg:'#f0e8dc',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a7554" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c2-6 4 6 6 0s4-6 6 0 4-6 6 0"/></svg>',
+    exercises:["Cat-Cow","The Hundred","Single Leg Stretch","Shoulder Bridge","Mermaid Stretch","Swan Prep","Spine Twist","Seal"]},
+  {key:'lateral', name:'Lateral Focus', desc:'Side-body work for obliques, hips and lateral stability.', accent:'#c0397a', iconBg:'#fbe4ee',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0397a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6M15 12h6M9 12l-2-2m2 2l-2 2M15 12l2-2m-2 2l2 2"/></svg>',
+    exercises:['Side Kick Series','Mermaid Stretch','Side Plank','Standing Side Bend','Oblique Roll Back','Spine Twist','Side Stretch on Barrel']},
+  {key:'core', name:'Core Foundations', desc:'Classical abdominal-series progressions from the ground up.', accent:'#d97054', iconBg:'#fdf0eb',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97054" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>',
+    exercises:['The Hundred','Chest Lift','Single Leg Stretch','Double Leg Stretch','Criss Cross','Plank Hold','Roll Up','Pelvic Curl']},
+  {key:'postural', name:'Postural Reset', desc:'Gentle mobility and alignment work for desk-bound clients.', accent:'#c99a3f', iconBg:'#faf1dc',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c99a3f" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18"/><circle cx="12" cy="7" r="1" fill="#c99a3f"/><circle cx="12" cy="12" r="1" fill="#c99a3f"/><circle cx="12" cy="17" r="1" fill="#c99a3f"/></svg>',
+    exercises:['Thread the Needle','Cat-Cow','Chest Expansion with Circle','Standing Roll Down','Swan Prep','Seated Spine Twist','Shoulder Series with Band']},
+  {key:'power', name:'Power Flow', desc:'A dynamic, higher-intensity flow for advanced groups.', accent:'#b6604a', iconBg:'#f7e6df',
+    icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#b6604a"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
+    exercises:['Reformer Hundred','Long Stretch Series','Teaser','Side Plank Series','Jackknife','Swimming','Push Up Series']},
+];
+
+const GENERAL_POOL = ['Roll Over','Corkscrew','Neck Pull','Scissors','Bicycle','Hip Circles','Leg Pull Front','Double Leg Kick','Rolling Like a Ball','Open Leg Rocker','Saw','Boomerang','Control Balance','Hip Twist'];
+
+function newId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function fmtDate(iso){ const d = new Date(iso); return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+
+class Component extends DCLogic {
+  state = {
+    screen: 'themes',
+    themeKey: null,
+    classExercises: [],
+    originalExercises: [],
+    showAddPanel: false,
+    showSaveModal: false,
+    classNameInput: '',
+    savedClasses: [
+      { id:'lib1', name:'Tuesday 6pm Barre', themeKey:'lateral', lastUsed:'2026-06-30', exercises:['Side Kick Series','Mermaid Stretch','Side Plank','Standing Side Bend','Oblique Roll Back'] },
+      { id:'lib2', name:'Saturday Morning Flow', themeKey:'full-body', lastUsed:'2026-07-02', exercises:['The Hundred','Roll Up','Single Leg Circles','Plank to Pike','Swimming','Side Plank Reach'] },
+    ],
+    notification: '',
+  };
+
+  showNotif(msg){ clearTimeout(this._t); this.setState({notification:msg}); this._t=setTimeout(()=>this.setState({notification:''}),2000); }
+
+  getTheme(key){ return THEMES.find(t=>t.key===key); }
+
+  goToThemes(){ this.setState({ screen:'themes' }); }
+  goToLibrary(){ this.setState({ screen:'library' }); }
+
+  selectTheme(key){
+    const t = this.getTheme(key);
+    const exs = t.exercises.map(name => ({id:newId(), name}));
+    this.setState({ screen:'class', themeKey:key, classExercises:exs, originalExercises:exs, showAddPanel:false, classNameInput: t.name + ' Class' });
+  }
+
+  moveExercise(idx, dir){
+    this.setState(s => {
+      const arr = [...s.classExercises];
+      const j = idx+dir;
+      if(j<0||j>=arr.length) return {};
+      [arr[idx],arr[j]]=[arr[j],arr[idx]];
+      return { classExercises: arr };
+    });
+  }
+  removeExercise(idx){ this.setState(s => ({ classExercises: s.classExercises.filter((_,i)=>i!==idx) })); }
+  addExercise(name){
+    this.setState(s => ({ classExercises: [...s.classExercises, {id:newId(), name}], showAddPanel:false }));
+  }
+  toggleAddPanel(){ this.setState(s=>({ showAddPanel: !s.showAddPanel })); }
+  revertToSuggested(){ this.setState(s => ({ classExercises: s.originalExercises.map(e=>({...e})) })); this.showNotif('Reverted to suggested structure'); }
+
+  openSaveModal(){ this.setState({ showSaveModal:true }); }
+  closeSaveModal(){ this.setState({ showSaveModal:false }); }
+  onClassNameChange(e){ this.setState({ classNameInput: e.target.value }); }
+  confirmSaveClass(){
+    const name = this.state.classNameInput.trim() || 'Untitled Class';
+    const entry = { id:newId(), name, themeKey:this.state.themeKey, lastUsed: new Date().toISOString().slice(0,10), exercises: this.state.classExercises.map(e=>e.name) };
+    this.setState(s => ({ savedClasses:[entry, ...s.savedClasses], showSaveModal:false, screen:'library' }));
+    this.showNotif('Class saved to library');
+  }
+
+  openLibraryClass(id){
+    const c = this.state.savedClasses.find(x=>x.id===id);
+    const exs = c.exercises.map(name => ({id:newId(), name}));
+    this.setState({ screen:'class', themeKey:c.themeKey, classExercises:exs, originalExercises:exs, classNameInput:c.name, showAddPanel:false });
+  }
+  duplicateLibraryClass(id){
+    const c = this.state.savedClasses.find(x=>x.id===id);
+    const exs = c.exercises.map(name => ({id:newId(), name}));
+    this.setState({ screen:'class', themeKey:c.themeKey, classExercises:exs, originalExercises:exs, classNameInput:c.name + ' (copy)', showAddPanel:false });
+    this.showNotif('Duplicated as a new working copy');
+  }
+
+  renderVals(){
+    const st = this.state;
+    const theme = st.themeKey ? this.getTheme(st.themeKey) : null;
+
+    const themeVals = THEMES.map(t => ({ key:t.key, name:t.name, desc:t.desc, onSelect: () => this.selectTheme(t.key) }));
+    const [theme1, theme2, theme3, theme4, theme5, theme6] = themeVals;
+
+    const classExercises = st.classExercises.map((ex,i) => ({
+      n: i+1, name: ex.name,
+      canUp: i>0, canDown: i<st.classExercises.length-1,
+      onUp: () => this.moveExercise(i,-1), onDown: () => this.moveExercise(i,1),
+      onRemove: () => this.removeExercise(i),
+    }));
+
+    const usedNames = st.classExercises.map(e=>e.name);
+    const addPanelOptions = GENERAL_POOL.filter(n => !usedNames.includes(n)).map(n => ({ name:n, onAdd: () => this.addExercise(n) }));
+
+    const isEdited = theme ? JSON.stringify(st.classExercises.map(e=>e.name)) !== JSON.stringify(st.originalExercises.map(e=>e.name)) : false;
+
+    const libraryClasses = st.savedClasses.map(c => {
+      const t = this.getTheme(c.themeKey);
+      return { id:c.id, name:c.name, themeName: t ? t.name : 'Custom', lastUsedLabel: fmtDate(c.lastUsed), exerciseCount: c.exercises.length,
+        onOpen: () => this.openLibraryClass(c.id), onDuplicate: () => this.duplicateLibraryClass(c.id) };
+    });
+
+    return {
+      isThemes: st.screen==='themes',
+      isClass: st.screen==='class',
+      isLibrary: st.screen==='library',
+      crumbColor: st.screen==='themes' ? '#2e2a26' : '#5e8067',
+      showCrumbTail: st.screen!=='themes',
+      crumbTail: st.screen==='class' ? (theme ? theme.name : 'Class') : 'Library',
+      goToThemes: this.goToThemes.bind(this),
+      goToLibrary: this.goToLibrary.bind(this),
+      libraryCount: st.savedClasses.length,
+      theme1, theme2, theme3, theme4, theme5, theme6,
+
+      themeAccent: theme ? theme.accent : '#7a9e82',
+      themeName: theme ? theme.name : '',
+      classNameDisplay: st.classNameInput || (theme ? theme.name + ' Class' : 'Class'),
+      classExercises,
+      isEdited,
+      revertToSuggested: this.revertToSuggested.bind(this),
+      openSaveModal: this.openSaveModal.bind(this),
+      showAddPanel: st.showAddPanel,
+      addPanelOptions,
+      addPanelLabel: st.showAddPanel ? '− Hide movement list' : '+ Add movement',
+      toggleAddPanel: this.toggleAddPanel.bind(this),
+
+      hasLibrary: st.savedClasses.length>0,
+      libraryClasses,
+
+      showSaveModal: st.showSaveModal,
+      classNameInput: st.classNameInput,
+      onClassNameChange: this.onClassNameChange.bind(this),
+      closeSaveModal: this.closeSaveModal.bind(this),
+      confirmSaveClass: this.confirmSaveClass.bind(this),
+
+      showNotification: !!st.notification,
+      notificationText: st.notification,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

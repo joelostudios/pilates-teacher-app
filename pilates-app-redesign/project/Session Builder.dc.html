@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@keyframes ps-rise { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+* { box-sizing:border-box; }
+body { margin:0; }
+::placeholder { color:#a89f93; }
+input:focus, textarea:focus, select:focus { outline:none; }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#faf8f5;color:#2e2a26;font-family:'Inter',sans-serif;display:flex;">
+
+  <aside style="width:246px;flex-shrink:0;background:#3f5c47;display:flex;flex-direction:column;padding:26px 18px;position:sticky;top:0;height:100vh;">
+    <a href="Clients.dc.html" style="display:flex;align-items:center;gap:10px;padding:0 8px;margin-bottom:30px;text-decoration:none;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d7e8d4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c0-6 4-10 10-10 1 8-3 14-10 14-3 0-4-2-4-4z"/><path d="M6 18C10 14 14 10 18 6"/></svg>
+      <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;color:#f7f4ee;letter-spacing:0.3px;">Pilates Studio</span>
+    </a>
+    <div style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#a8c2a3;padding:0 10px;margin-bottom:8px;">Studio</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;">
+      <a href="Clients.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>
+        Clients
+      </a>
+      <a href="Session Builder.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.14);color:#f7f4ee;font-size:13.5px;font-weight:600;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="4" rx="1.5"/><path d="M4 10V8a2 2 0 0 1 2-2h1M20 10V8a2 2 0 0 0-2-2h-1M4 14v2a2 2 0 0 0 2 2h1M20 14v2a2 2 0 0 1-2 2h-1"/></svg>
+        Session Builder
+      </a>
+      <a href="Class Builder.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        Class Builder
+      </a>
+      <a href="Reference Library.dc.html" style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d9c6;font-size:13.5px;font-weight:500;text-decoration:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5z"/><path d="M20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/></svg>
+        Reference Library
+      </a>
+    </nav>
+    <div style="flex:1;"></div>
+    <button style="display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:11px;border:1px solid rgba(255,255,255,0.16);background:transparent;color:#d7e0d4;font-size:12.5px;cursor:pointer;font-family:inherit;">Log out</button>
+  </aside>
+
+  <main style="flex:1;min-width:0;padding:44px 52px 100px;">
+    <div style="max-width:920px;margin:0 auto;">
+
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#7a7068;margin-bottom:18px;">
+        <span onClick="{{ backToSelector }}" style="cursor:pointer;color:{{ crumbColor }};">Session Builder</span>
+        <sc-if value="{{ !isSelector }}" hint-placeholder-val="{{ false }}">
+          <span>›</span><span>{{ crumbLabel }}</span>
+        </sc-if>
+      </div>
+
+      <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:18px 22px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+        <label style="display:flex;align-items:center;gap:11px;cursor:pointer;">
+          <span style="position:relative;width:40px;height:23px;flex-shrink:0;display:inline-block;">
+            <input type="checkbox" checked="{{ warmupEnabled }}" onChange="{{ toggleWarmup }}" style="opacity:0;width:0;height:0;"/>
+            <span style="position:absolute;inset:0;background:{{ warmupTrackColor }};border-radius:20px;transition:0.2s;"></span>
+            <span style="position:absolute;width:17px;height:17px;top:3px;left:{{ warmupThumbLeft }};background:#fff;border-radius:50%;transition:0.2s;box-shadow:0 1px 2px rgba(0,0,0,0.2);"></span>
+          </span>
+          <span style="font-size:13px;font-weight:500;color:#2e2a26;">Include mobility warm-up</span>
+        </label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <sc-for list="{{ goalTagChips }}" as="g" hint-placeholder-count="4">
+            <button onClick="{{ g.onToggle }}" style="padding:6px 13px;border-radius:20px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;border:1.5px solid {{ g.border }};background:{{ g.bg }};color:{{ g.color }};white-space:nowrap;">{{ g.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ warmupEnabled }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#f0e8dc;border:1px solid #ddc9a8;border-radius:16px;padding:18px 22px;margin-bottom:22px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:10px;">
+            <div style="font-size:15px;font-weight:600;font-family:'Cormorant Garamond',serif;">Mobility Warm-Up</div>
+            <button onClick="{{ addWarmupExercise }}" style="padding:6px 13px;background:none;border:1px solid #c4a882;color:#6b5637;border-radius:8px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">+ Add movement</button>
+          </div>
+          <sc-if value="{{ hasWarmupExercises }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <sc-for list="{{ warmupExercisesList }}" as="w" hint-placeholder-count="3">
+                <span style="display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;background:#ffffff;border-radius:20px;font-size:12px;">
+                  {{ w.name }}
+                  <button onClick="{{ w.onRemove }}" style="background:none;border:none;color:#a89f93;cursor:pointer;padding:2px;display:flex;">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  </button>
+                </span>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ !hasWarmupExercises }}" hint-placeholder-val="{{ true }}">
+            <div style="font-size:12.5px;color:#8a7554;">No warm-up movements added yet.</div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSelector }}" hint-placeholder-val="{{ true }}">
+        <h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;margin:0 0 6px;">Build a session</h1>
+        <p style="color:#7a7068;font-size:13.5px;margin:0 0 26px;max-width:520px;">Choose a guided structure, or start from a blank canvas and build it your own way.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+          <div onClick="{{ chooseAbc }}" style="background:#ffffff;border:1px solid #e8e2d9;border-radius:18px;padding:32px 26px;cursor:pointer;text-align:center;transition:transform 0.15s ease;">
+            <div style="width:52px;height:52px;border-radius:50%;background:#eaf1e9;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5e8067" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="18" cy="12" r="2.4"/><path d="M8.4 12h1.2M14.4 12h1.2"/></svg>
+            </div>
+            <div style="font-size:19px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:6px;">ABC Format</div>
+            <p style="font-size:12.5px;color:#7a7068;margin:0;line-height:1.55;">A guided 3-stage structure — move through Apparatus A, B and C in sequence.</p>
+          </div>
+          <div onClick="{{ chooseFreeform }}" style="background:#ffffff;border:1px solid #e8e2d9;border-radius:18px;padding:32px 26px;cursor:pointer;text-align:center;transition:transform 0.15s ease;">
+            <div style="width:52px;height:52px;border-radius:50%;background:#f0e8dc;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8a7554" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="16" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <div style="font-size:19px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:6px;">Free-Form</div>
+            <p style="font-size:12.5px;color:#7a7068;margin:0;line-height:1.55;">Add apparatus blocks in any order and build the session your own way.</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isAbc }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:28px;">
+          <sc-for list="{{ abcSteps }}" as="step" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                <div style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:{{ step.circleBg }};color:{{ step.circleColor }};border:2px solid {{ step.circleBorder }};">{{ step.circleContent }}</div>
+                <span style="font-size:11px;font-weight:600;color:{{ step.labelColor }};">{{ step.label }}</span>
+              </div>
+              <sc-if value="{{ step.hasLine }}" hint-placeholder-val="{{ true }}">
+                <div style="width:64px;height:2px;background:{{ step.lineColor }};margin:0 6px 20px;"></div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:18px;padding:28px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#8a9a86;margin-bottom:14px;">Stage {{ currentStage.letter }}</div>
+
+          <div style="margin-bottom:20px;">
+            <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Apparatus</label>
+            <button onClick="{{ currentStage.onPickApparatus }}" style="width:100%;text-align:left;padding:13px 16px;border:1px solid #e8e2d9;border-radius:10px;background:#faf8f5;font-size:14px;font-family:inherit;color:{{ currentStage.apparatusColor }};cursor:pointer;">{{ currentStage.apparatusLabel }}</button>
+          </div>
+
+          <div style="margin-bottom:22px;">
+            <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Level</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <sc-for list="{{ currentStage.levelOptions }}" as="lvl" hint-placeholder-count="4">
+                <button onClick="{{ lvl.onClick }}" style="padding:8px 14px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;border:1.5px solid {{ lvl.border }};background:{{ lvl.bg }};color:{{ lvl.color }};white-space:nowrap;">{{ lvl.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <label style="font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;">Exercises</label>
+              <span style="font-size:11.5px;color:#7a7068;">{{ currentStage.exerciseCountLabel }}</span>
+            </div>
+            <sc-if value="{{ currentStage.hasExercises }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">
+                <sc-for list="{{ currentStage.exercises }}" as="ex" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:#faf8f5;border-radius:9px;">
+                    <span style="font-size:13px;font-weight:500;">{{ ex.name }}</span>
+                    <button onClick="{{ ex.onRemove }}" style="background:none;border:none;color:#a89f93;cursor:pointer;padding:2px;display:flex;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <div style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;border:1px solid #f0ece4;border-radius:10px;padding:10px;">
+              <sc-if value="{{ currentStage.hasAvailable }}" hint-placeholder-val="{{ true }}">
+                <sc-for list="{{ currentStage.available }}" as="av" hint-placeholder-count="4">
+                  <div onClick="{{ av.onAdd }}" style="padding:9px 12px;border-radius:8px;cursor:pointer;font-size:12.5px;background:#ffffff;border:1px solid #f0ece4;">{{ av.name }} <span style="color:#a89f93;font-size:11px;">· {{ av.level }}</span></div>
+                </sc-for>
+              </sc-if>
+              <sc-if value="{{ !currentStage.hasAvailable }}" hint-placeholder-val="{{ false }}">
+                <div style="text-align:center;padding:14px;font-size:12px;color:#a89f93;">Choose an apparatus to see exercises.</div>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;margin-top:22px;">
+          <sc-if value="{{ canGoBack }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ prevStage }}" style="padding:11px 22px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">← Back</button>
+          </sc-if>
+          <sc-if value="{{ !canGoBack }}" hint-placeholder-val="{{ true }}">
+            <div></div>
+          </sc-if>
+          <button onClick="{{ nextStage }}" style="padding:11px 26px;background:#7a9e82;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">{{ nextButtonLabel }}</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isFreeform }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <sc-for list="{{ freeformBlocks }}" as="blk" hint-placeholder-count="2">
+            <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:22px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                <div style="font-size:13px;font-weight:700;color:#7a7068;">Block {{ blk.n }}</div>
+                <div style="display:flex;gap:4px;">
+                  <sc-if value="{{ blk.canUp }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ blk.onUp }}" style="background:none;border:none;color:#7a7068;cursor:pointer;padding:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></button>
+                  </sc-if>
+                  <sc-if value="{{ blk.canDown }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ blk.onDown }}" style="background:none;border:none;color:#7a7068;cursor:pointer;padding:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                  </sc-if>
+                  <button onClick="{{ blk.onRemove }}" style="background:none;border:none;color:#d97054;cursor:pointer;padding:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/></svg></button>
+                </div>
+              </div>
+
+              <div style="margin-bottom:16px;">
+                <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Apparatus</label>
+                <button onClick="{{ blk.onPickApparatus }}" style="width:100%;text-align:left;padding:12px 15px;border:1px solid #e8e2d9;border-radius:10px;background:#faf8f5;font-size:14px;font-family:inherit;color:{{ blk.apparatusColor }};cursor:pointer;">{{ blk.apparatusLabel }}</button>
+              </div>
+
+              <div style="margin-bottom:18px;">
+                <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Level</label>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <sc-for list="{{ blk.levelOptions }}" as="lvl" hint-placeholder-count="4">
+                    <button onClick="{{ lvl.onClick }}" style="padding:7px 13px;border-radius:9px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;border:1.5px solid {{ lvl.border }};background:{{ lvl.bg }};color:{{ lvl.color }};white-space:nowrap;">{{ lvl.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div>
+                <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Exercises</label>
+                <sc-if value="{{ blk.hasExercises }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px;">
+                    <sc-for list="{{ blk.exercises }}" as="ex" hint-placeholder-count="3">
+                      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:#faf8f5;border-radius:9px;">
+                        <span style="font-size:13px;font-weight:500;">{{ ex.name }}</span>
+                        <button onClick="{{ ex.onRemove }}" style="background:none;border:none;color:#a89f93;cursor:pointer;padding:2px;display:flex;">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                        </button>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <div style="max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;border:1px solid #f0ece4;border-radius:10px;padding:10px;">
+                  <sc-if value="{{ blk.hasAvailable }}" hint-placeholder-val="{{ true }}">
+                    <sc-for list="{{ blk.available }}" as="av" hint-placeholder-count="4">
+                      <div onClick="{{ av.onAdd }}" style="padding:9px 12px;border-radius:8px;cursor:pointer;font-size:12.5px;background:#ffffff;border:1px solid #f0ece4;">{{ av.name }} <span style="color:#a89f93;font-size:11px;">· {{ av.level }}</span></div>
+                    </sc-for>
+                  </sc-if>
+                  <sc-if value="{{ !blk.hasAvailable }}" hint-placeholder-val="{{ false }}">
+                    <div style="text-align:center;padding:14px;font-size:12px;color:#a89f93;">Choose an apparatus to see exercises.</div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+
+          <button onClick="{{ addBlock }}" style="padding:13px;background:none;border:1.5px dashed #d8cdbb;color:#8a7554;border-radius:14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">+ Add apparatus block</button>
+
+          <div style="display:flex;justify-content:flex-end;">
+            <button onClick="{{ finishSession }}" style="padding:12px 26px;background:#7a9e82;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Finish → Session Summary</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSummary }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;margin:0;">Session Summary</h1>
+          <button onClick="{{ editSession }}" style="padding:9px 18px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;">Edit</button>
+        </div>
+
+        <sc-if value="{{ warmupEnabled }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-bottom:16px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#8a7554;margin-bottom:8px;">Warm-Up</div>
+            <div style="background:#f0e8dc;border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:8px;">
+              <sc-for list="{{ warmupExercisesList }}" as="w" hint-placeholder-count="3">
+                <span style="padding:6px 13px;background:#ffffff;border-radius:20px;font-size:12px;">{{ w.name }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-for list="{{ summaryBlocks }}" as="sb" hint-placeholder-count="3">
+          <div style="margin-bottom:16px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#8a9a86;margin-bottom:8px;">{{ sb.heading }}</div>
+            <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:18px 20px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <span style="font-size:16px;font-weight:600;font-family:'Cormorant Garamond',serif;">{{ sb.apparatus }}</span>
+                <span style="font-size:10.5px;padding:3px 10px;border-radius:20px;font-weight:600;background:#f3efe9;color:#7a7068;">{{ sb.level }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <sc-for list="{{ sb.exercises }}" as="ex" hint-placeholder-count="3">
+                  <div style="font-size:13px;padding:9px 12px;background:#faf8f5;border-radius:8px;">{{ ex }}</div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </sc-if>
+
+    </div>
+  </main>
+
+  <sc-if value="{{ apparatusPicker.open }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(30,26,20,0.45);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div style="background:#ffffff;border-radius:20px;width:100%;max-width:440px;max-height:76vh;display:flex;flex-direction:column;animation:ps-rise 0.2s ease;">
+        <div style="padding:20px 22px 14px;border-bottom:1px solid #f0ece4;">
+          <div style="font-size:18px;font-weight:600;font-family:'Cormorant Garamond',serif;margin-bottom:10px;">Choose apparatus</div>
+          <input type="text" placeholder="Search apparatus…" value="{{ apparatusPicker.search }}" onChange="{{ onApparatusSearch }}" style="width:100%;padding:9px 13px;border:1px solid #e8e2d9;border-radius:9px;font-size:13px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+        </div>
+        <div style="overflow-y:auto;padding:12px 22px;flex:1;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <sc-for list="{{ apparatusPicker.results }}" as="a" hint-placeholder-count="8">
+              <div onClick="{{ a.onSelect }}" style="padding:10px 13px;border-radius:8px;cursor:pointer;font-size:13px;background:#faf8f5;">{{ a.name }}</div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="padding:14px 22px 18px;border-top:1px solid #f0ece4;display:flex;justify-content:space-between;align-items:center;">
+          <span onClick="{{ openApparatusSettings }}" style="font-size:12px;color:#5e8067;cursor:pointer;font-weight:600;">+ Manage apparatus</span>
+          <span onClick="{{ closeApparatusPicker }}" style="font-size:12px;color:#a89f93;cursor:pointer;">Close</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showApparatusSettings }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(30,26,20,0.5);z-index:310;display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div style="background:#ffffff;border-radius:20px;width:100%;max-width:440px;max-height:76vh;display:flex;flex-direction:column;animation:ps-rise 0.2s ease;">
+        <div style="padding:20px 22px;border-bottom:1px solid #f0ece4;">
+          <div style="font-size:18px;font-weight:600;font-family:'Cormorant Garamond',serif;">Manage apparatus</div>
+          <p style="font-size:12px;color:#7a7068;margin:6px 0 0;">Add equipment types available at your studio.</p>
+        </div>
+        <div style="overflow-y:auto;padding:14px 22px;flex:1;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <sc-for list="{{ apparatusList }}" as="a" hint-placeholder-count="10">
+              <div style="padding:9px 13px;border-radius:8px;font-size:13px;background:#faf8f5;">{{ a }}</div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="padding:16px 22px 20px;border-top:1px solid #f0ece4;display:flex;gap:8px;">
+          <input type="text" placeholder="New apparatus name…" value="{{ newApparatusName }}" onChange="{{ onNewApparatusChange }}" style="flex:1;padding:10px 13px;border:1px solid #e8e2d9;border-radius:9px;font-size:13px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+          <button onClick="{{ addApparatus }}" style="padding:10px 18px;background:#7a9e82;color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Add</button>
+        </div>
+        <div style="padding:0 22px 18px;text-align:right;">
+          <span onClick="{{ closeApparatusSettings }}" style="font-size:12px;color:#a89f93;cursor:pointer;">Done</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showNotification }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#2e2a26;color:#fff;padding:13px 22px;border-radius:11px;font-size:13px;z-index:999;">{{ notificationText }}</div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const DEFAULT_APPARATUS = ['Reformer','Mat','High Chair','Wunda Chair','Pedi Pull','Foot Corrector','Cadillac','Tower Mat','Spine Corrector','Small Barrel','Ladder Barrel','Wall/Ladder Wall','Dumbbells','Guillotine','Baby Arm Chair','Magic Circle'];
+const LEVELS = ['Beginner','Intermediate 1','Intermediate 2','Advanced'];
+
+const EXERCISES = [
+  {id:'e1',name:'Footwork Series',apparatus:'Reformer',level:'Beginner'},
+  {id:'e2',name:'Elephant',apparatus:'Reformer',level:'Intermediate 1'},
+  {id:'e3',name:'Long Spine Massage',apparatus:'Reformer',level:'Intermediate 2'},
+  {id:'e4',name:'Teaser on Reformer',apparatus:'Reformer',level:'Advanced'},
+  {id:'e5',name:'The Hundred',apparatus:'Mat',level:'Beginner'},
+  {id:'e6',name:'Roll Up',apparatus:'Mat',level:'Intermediate 1'},
+  {id:'e7',name:'Teaser',apparatus:'Mat',level:'Intermediate 2'},
+  {id:'e8',name:'Boomerang',apparatus:'Mat',level:'Advanced'},
+  {id:'e9',name:'Footwork on Chair',apparatus:'High Chair',level:'Beginner'},
+  {id:'e10',name:'Push Down Front',apparatus:'High Chair',level:'Intermediate 1'},
+  {id:'e11',name:'Pike',apparatus:'High Chair',level:'Intermediate 2'},
+  {id:'e12',name:'Handstand Prep',apparatus:'High Chair',level:'Advanced'},
+  {id:'e13',name:'Footwork',apparatus:'Wunda Chair',level:'Beginner'},
+  {id:'e14',name:'Swan on Chair',apparatus:'Wunda Chair',level:'Intermediate 1'},
+  {id:'e15',name:'Mountain Climb',apparatus:'Wunda Chair',level:'Intermediate 2'},
+  {id:'e16',name:'Pull Up on Chair',apparatus:'Wunda Chair',level:'Advanced'},
+  {id:'e17',name:'Seated Arm Series',apparatus:'Pedi Pull',level:'Beginner'},
+  {id:'e18',name:'Standing Row',apparatus:'Pedi Pull',level:'Intermediate 1'},
+  {id:'e19',name:'Foot Doming',apparatus:'Foot Corrector',level:'Beginner'},
+  {id:'e20',name:'Ankle Articulation',apparatus:'Foot Corrector',level:'Intermediate 1'},
+  {id:'e21',name:'Roll Back',apparatus:'Cadillac',level:'Beginner'},
+  {id:'e22',name:'Push Through Bar',apparatus:'Cadillac',level:'Intermediate 1'},
+  {id:'e23',name:'Tower',apparatus:'Cadillac',level:'Intermediate 2'},
+  {id:'e24',name:'Hanging Series',apparatus:'Cadillac',level:'Advanced'},
+  {id:'e25',name:'Leg Springs Supine',apparatus:'Tower Mat',level:'Beginner'},
+  {id:'e26',name:'Arm Springs Standing',apparatus:'Tower Mat',level:'Intermediate 1'},
+  {id:'e27',name:'Pelvic Tilts',apparatus:'Spine Corrector',level:'Beginner'},
+  {id:'e28',name:'Cat Stretch',apparatus:'Spine Corrector',level:'Intermediate 1'},
+  {id:'e29',name:'Swan over Barrel',apparatus:'Spine Corrector',level:'Intermediate 2'},
+  {id:'e30',name:'Side Stretch',apparatus:'Small Barrel',level:'Beginner'},
+  {id:'e31',name:'Back Extension',apparatus:'Small Barrel',level:'Intermediate 1'},
+  {id:'e32',name:'Hip Circles',apparatus:'Ladder Barrel',level:'Intermediate 1'},
+  {id:'e33',name:'Horseback',apparatus:'Ladder Barrel',level:'Advanced'},
+  {id:'e34',name:'Standing Roll Down',apparatus:'Wall/Ladder Wall',level:'Beginner'},
+  {id:'e35',name:'Wall Squat Series',apparatus:'Wall/Ladder Wall',level:'Intermediate 1'},
+  {id:'e36',name:'Bicep Curl Series',apparatus:'Dumbbells',level:'Beginner'},
+  {id:'e37',name:'Standing Arm Series',apparatus:'Dumbbells',level:'Intermediate 1'},
+  {id:'e38',name:'Assisted Pull Up',apparatus:'Guillotine',level:'Intermediate 2'},
+  {id:'e39',name:'Supported Extension',apparatus:'Guillotine',level:'Advanced'},
+  {id:'e40',name:'Seated Arm Press',apparatus:'Baby Arm Chair',level:'Beginner'},
+  {id:'e41',name:'Standing Balance Series',apparatus:'Baby Arm Chair',level:'Intermediate 1'},
+  {id:'e42',name:'Inner Thigh Press',apparatus:'Magic Circle',level:'Beginner'},
+  {id:'e43',name:'Chest Expansion',apparatus:'Magic Circle',level:'Intermediate 1'},
+  {id:'e44',name:'Standing Series',apparatus:'Magic Circle',level:'Intermediate 2'},
+];
+
+const WARMUP_POOL = ['Cat-Cow','Thread the Needle','Hip Flexor Lunge','Pelvic Curl','Standing Roll Down','Arm Circles','Neck Release','Ankle Circles'];
+
+const GOAL_TAGS = [
+  {key:'strengthen', label:'Strengthen', bg:'#7a9e82', color:'#fff', border:'#7a9e82'},
+  {key:'stretch', label:'Stretch', bg:'#f0e8dc', color:'#8a7554', border:'#ddc9a8'},
+  {key:'stamina', label:'Stamina', bg:'#fdf0eb', color:'#d97054', border:'#f0c8b8'},
+  {key:'stability', label:'Stability', bg:'#c8dcc9', color:'#3f5c47', border:'#c8dcc9'},
+];
+
+function newBlock(n){ return { id:'b'+Date.now()+n, apparatus:null, level:'Beginner', exercises:[] }; }
+function newStage(){ return { apparatus:null, level:'Beginner', exercises:[] }; }
+
+class Component extends DCLogic {
+  state = {
+    screen: 'selector',
+    warmupEnabled: false,
+    warmupExercises: [],
+    goalTags: {strengthen:false, stretch:false, stamina:false, stability:false},
+    apparatusList: [...DEFAULT_APPARATUS],
+    abcStageIdx: 0,
+    abcStages: [newStage(), newStage(), newStage()],
+    freeformBlocks: [newBlock(1)],
+    apparatusPicker: {open:false, targetType:null, targetIndex:null, search:''},
+    showApparatusSettings: false,
+    newApparatusName: '',
+    lastFormat: 'abc',
+    notification: '',
+  };
+
+  showNotif(msg){ clearTimeout(this._t); this.setState({notification:msg}); this._t=setTimeout(()=>this.setState({notification:''}),2000); }
+
+  backToSelector(){ this.setState({ screen:'selector' }); }
+  chooseAbc(){ this.setState({ screen:'abc', abcStageIdx:0, lastFormat:'abc' }); }
+  chooseFreeform(){ this.setState({ screen:'freeform', lastFormat:'freeform' }); }
+
+  toggleWarmup(){ this.setState(s=>({ warmupEnabled: !s.warmupEnabled })); }
+  addWarmupExercise(){
+    const used = this.state.warmupExercises;
+    const next = WARMUP_POOL.find(w => !used.includes(w));
+    if(next) this.setState(s=>({ warmupExercises:[...s.warmupExercises, next] }));
+  }
+  removeWarmupExercise(idx){ this.setState(s=>({ warmupExercises: s.warmupExercises.filter((_,i)=>i!==idx) })); }
+
+  toggleGoalTag(key){ this.setState(s=>({ goalTags: {...s.goalTags, [key]: !s.goalTags[key]} })); }
+
+  // ABC
+  nextStage(){
+    if(this.state.abcStageIdx < 2) this.setState(s=>({ abcStageIdx: s.abcStageIdx+1 }));
+    else this.finishSession();
+  }
+  prevStage(){ if(this.state.abcStageIdx>0) this.setState(s=>({ abcStageIdx: s.abcStageIdx-1 })); }
+  setStageLevel(idx, level){
+    this.setState(s => ({ abcStages: s.abcStages.map((st,i)=> i===idx ? {...st, level} : st) }));
+  }
+  removeStageExercise(idx, exIdx){
+    this.setState(s => ({ abcStages: s.abcStages.map((st,i)=> i===idx ? {...st, exercises: st.exercises.filter((_,j)=>j!==exIdx)} : st) }));
+  }
+  addStageExercise(idx, ex){
+    this.setState(s => ({ abcStages: s.abcStages.map((st,i)=> i===idx ? {...st, exercises:[...st.exercises, ex]} : st) }));
+  }
+
+  // Freeform
+  addBlock(){ this.setState(s=>({ freeformBlocks:[...s.freeformBlocks, newBlock(s.freeformBlocks.length+1)] })); }
+  removeBlock(idx){ this.setState(s=>({ freeformBlocks: s.freeformBlocks.filter((_,i)=>i!==idx) })); }
+  moveBlock(idx, dir){
+    this.setState(s => {
+      const arr=[...s.freeformBlocks];
+      const j=idx+dir;
+      if(j<0||j>=arr.length) return {};
+      [arr[idx],arr[j]]=[arr[j],arr[idx]];
+      return { freeformBlocks: arr };
+    });
+  }
+  setBlockLevel(idx, level){
+    this.setState(s => ({ freeformBlocks: s.freeformBlocks.map((b,i)=> i===idx ? {...b, level} : b) }));
+  }
+  removeBlockExercise(idx, exIdx){
+    this.setState(s => ({ freeformBlocks: s.freeformBlocks.map((b,i)=> i===idx ? {...b, exercises: b.exercises.filter((_,j)=>j!==exIdx)} : b) }));
+  }
+  addBlockExercise(idx, ex){
+    this.setState(s => ({ freeformBlocks: s.freeformBlocks.map((b,i)=> i===idx ? {...b, exercises:[...b.exercises, ex]} : b) }));
+  }
+
+  finishSession(){ this.setState({ screen:'summary' }); }
+  editSession(){ this.setState(s => ({ screen: s.lastFormat })); }
+
+  // apparatus picker (shared by abc stage + freeform block)
+  openApparatusPicker(type, index){ this.setState({ apparatusPicker:{open:true, targetType:type, targetIndex:index, search:''} }); }
+  closeApparatusPicker(){ this.setState(s=>({ apparatusPicker:{...s.apparatusPicker, open:false} })); }
+  selectApparatus(name){
+    const { targetType, targetIndex } = this.state.apparatusPicker;
+    if(targetType==='abc'){
+      this.setState(s => ({ abcStages: s.abcStages.map((st,i)=> i===targetIndex ? {...st, apparatus:name} : st) }));
+    } else if(targetType==='freeform'){
+      this.setState(s => ({ freeformBlocks: s.freeformBlocks.map((b,i)=> i===targetIndex ? {...b, apparatus:name} : b) }));
+    }
+    this.setState(s=>({ apparatusPicker:{...s.apparatusPicker, open:false} }));
+  }
+
+  openApparatusSettings(){ this.setState({ showApparatusSettings:true }); }
+  closeApparatusSettings(){ this.setState({ showApparatusSettings:false }); }
+  addApparatus(){
+    const name = this.state.newApparatusName.trim();
+    if(!name) return;
+    if(this.state.apparatusList.includes(name)) return;
+    this.setState(s => ({ apparatusList:[...s.apparatusList, name], newApparatusName:'' }));
+    this.showNotif('Apparatus added');
+  }
+
+  renderVals(){
+    const st = this.state;
+
+    const goalTagChips = GOAL_TAGS.map(g => {
+      const active = st.goalTags[g.key];
+      return { label:g.label, bg: active ? g.bg : '#faf8f5', color: active ? g.color : '#7a7068', border: active ? g.border : '#e8e2d9', onToggle: () => this.toggleGoalTag(g.key) };
+    });
+
+    const warmupExercisesList = st.warmupExercises.map((w,i) => ({ name:w, onRemove: () => this.removeWarmupExercise(i) }));
+
+    const search = (st.apparatusPicker.search||'').toLowerCase();
+    const apparatusResults = st.apparatusList.filter(a => a.toLowerCase().includes(search)).map(a => ({ name:a, onSelect: () => this.selectApparatus(a) }));
+
+    const buildStageOrBlockVals = (entity, idx, type, onLevel, onRemoveEx, onAddEx) => {
+      const apparatus = entity.apparatus;
+      const levelOptions = LEVELS.map(l => ({ label:l, active: entity.level===l, bg: entity.level===l?'#7a9e82':'#faf8f5', color: entity.level===l?'#fff':'#7a7068', border: entity.level===l?'#7a9e82':'#e8e2d9', onClick: () => onLevel(idx, l) }));
+      const usedIds = entity.exercises.map(e=>e.id);
+      const available = apparatus ? EXERCISES.filter(e => e.apparatus===apparatus && !usedIds.includes(e.id)) : [];
+      return {
+        apparatus,
+        apparatusLabel: apparatus || 'Choose apparatus…',
+        apparatusColor: apparatus ? '#2e2a26' : '#a89f93',
+        onPickApparatus: () => this.openApparatusPicker(type, idx),
+        levelOptions,
+        hasExercises: entity.exercises.length>0,
+        exercises: entity.exercises.map((e,i) => ({ name:e.name, onRemove: () => onRemoveEx(idx, i) })),
+        exerciseCountLabel: entity.exercises.length + (entity.exercises.length===1?' added':' added'),
+        hasAvailable: available.length>0,
+        available: available.map(e => ({ name:e.name, level:e.level, onAdd: () => onAddEx(idx, e) })),
+      };
+    }
+
+    let abcVals = {}, freeformVals = {};
+    if(st.screen==='abc'){
+      const idx = st.abcStageIdx;
+      const letters = ['A','B','C'];
+      const abcSteps = [0,1,2].map(i => {
+        const done = i < idx, current = i===idx;
+        return {
+          label: 'Stage ' + letters[i],
+          circleContent: done ? '✓' : letters[i],
+          circleBg: done ? '#7a9e82' : current ? '#ffffff' : '#f3efe9',
+          circleColor: done ? '#fff' : current ? '#5e8067' : '#a89f93',
+          circleBorder: done ? '#7a9e82' : current ? '#7a9e82' : '#e8e2d9',
+          labelColor: current ? '#2e2a26' : '#a89f93',
+          hasLine: i<2,
+          lineColor: done ? '#7a9e82' : '#e8e2d9',
+        };
+      });
+      const stageVals = buildStageOrBlockVals(st.abcStages[idx], idx, 'abc', (i,l)=>this.setStageLevel(i,l), (i,j)=>this.removeStageExercise(i,j), (i,e)=>this.addStageExercise(i,e));
+      abcVals = {
+        abcSteps,
+        currentStage: { letter: letters[idx], ...stageVals },
+        canGoBack: idx>0,
+        nextButtonLabel: idx<2 ? 'Next Stage →' : 'Finish → Session Summary',
+      };
+    }
+    if(st.screen==='freeform'){
+      freeformVals = {
+        freeformBlocks: st.freeformBlocks.map((b,i) => {
+          const vals = buildStageOrBlockVals(b, i, 'freeform', (idx,l)=>this.setBlockLevel(idx,l), (idx,j)=>this.removeBlockExercise(idx,j), (idx,e)=>this.addBlockExercise(idx,e));
+          return { n:i+1, canUp:i>0, canDown:i<st.freeformBlocks.length-1, onUp:()=>this.moveBlock(i,-1), onDown:()=>this.moveBlock(i,1), onRemove:()=>this.removeBlock(i), ...vals };
+        }),
+      };
+    }
+
+    let summaryBlocks = [];
+    if(st.screen==='summary'){
+      if(st.lastFormat==='abc'){
+        summaryBlocks = st.abcStages.filter(s=>s.apparatus).map((s,i) => ({ heading:'Stage '+['A','B','C'][i], apparatus:s.apparatus, level:s.level, exercises:s.exercises.map(e=>e.name) }));
+      } else {
+        summaryBlocks = st.freeformBlocks.filter(b=>b.apparatus).map((b,i) => ({ heading:'Block '+(i+1), apparatus:b.apparatus, level:b.level, exercises:b.exercises.map(e=>e.name) }));
+      }
+    }
+
+    return {
+      isSelector: st.screen==='selector',
+      isAbc: st.screen==='abc',
+      isFreeform: st.screen==='freeform',
+      isSummary: st.screen==='summary',
+      crumbColor: st.screen==='selector' ? '#2e2a26' : '#5e8067',
+      crumbLabel: st.screen==='abc' ? 'ABC Format' : st.screen==='freeform' ? 'Free-Form' : 'Summary',
+      backToSelector: this.backToSelector.bind(this),
+      chooseAbc: this.chooseAbc.bind(this),
+      chooseFreeform: this.chooseFreeform.bind(this),
+
+      warmupEnabled: st.warmupEnabled,
+      warmupTrackColor: st.warmupEnabled ? '#7a9e82' : '#e8e2d9',
+      warmupThumbLeft: st.warmupEnabled ? '20px' : '3px',
+      toggleWarmup: this.toggleWarmup.bind(this),
+      hasWarmupExercises: st.warmupExercises.length>0,
+      warmupExercisesList,
+      addWarmupExercise: this.addWarmupExercise.bind(this),
+
+      goalTagChips,
+
+      ...abcVals,
+      nextStage: this.nextStage.bind(this),
+      prevStage: this.prevStage.bind(this),
+
+      ...freeformVals,
+      addBlock: this.addBlock.bind(this),
+      finishSession: this.finishSession.bind(this),
+
+      summaryBlocks,
+      editSession: this.editSession.bind(this),
+
+      apparatusPicker: { open: st.apparatusPicker.open, search: st.apparatusPicker.search, results: apparatusResults },
+      onApparatusSearch: (e) => this.setState(s=>({apparatusPicker:{...s.apparatusPicker, search:e.target.value}})),
+      closeApparatusPicker: this.closeApparatusPicker.bind(this),
+      openApparatusSettings: this.openApparatusSettings.bind(this),
+      apparatusList: st.apparatusList,
+      showApparatusSettings: st.showApparatusSettings,
+      closeApparatusSettings: this.closeApparatusSettings.bind(this),
+      newApparatusName: st.newApparatusName,
+      onNewApparatusChange: (e) => this.setState({newApparatusName:e.target.value}),
+      addApparatus: this.addApparatus.bind(this),
+
+      showNotification: !!st.notification,
+      notificationText: st.notification,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

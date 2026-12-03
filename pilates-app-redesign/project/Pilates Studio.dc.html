@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@keyframes sg-fade-in { from { opacity:0; } to { opacity:1; } }
+@keyframes sg-modal-in { from { opacity:0; transform:translateY(10px) scale(0.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes sg-sheet-in { from { transform:translateY(100%); } to { transform:translateY(0); } }
+@keyframes sg-toast-in { from { opacity:0; transform:translate(-50%,8px); } to { opacity:1; transform:translate(-50%,0); } }
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Inter',sans-serif; }
+input:focus, textarea:focus, select:focus { outline:none; }
+::placeholder { color:#a89f93; }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#faf8f5;color:#2e2a26;">
+
+<sc-if value="{{ !authed }}" hint-placeholder-val="{{ true }}">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 15% 20%, #f0e8dc 0%, #faf8f5 45%), radial-gradient(circle at 85% 80%, #e3ecdf 0%, #faf8f5 50%);">
+    <div style="position:relative;background:#ffffff;border:1px solid #e8e2d9;border-radius:24px;padding:52px 44px 44px;width:400px;text-align:center;box-shadow:0 20px 60px rgba(60,50,35,0.1);animation:sg-fade-in 0.5s ease;">
+      <div style="width:56px;height:56px;border-radius:50%;background:#eaf1e9;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5e8067" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c0-6 4-10 10-10 1 8-3 14-10 14-3 0-4-2-4-4z"/><path d="M6 18C10 14 14 10 18 6"/></svg>
+      </div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;color:#3f5c47;margin:0 0 6px;letter-spacing:0.2px;">Pilates Studio</h1>
+      <p style="color:#7a7068;font-size:13.5px;margin:0 0 30px;">Sign in to access your studio</p>
+      <sc-if value="{{ loginError }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fdecea;color:#c0392b;padding:11px 14px;border-radius:10px;font-size:13px;margin-bottom:14px;text-align:left;">{{ loginError }}</div>
+      </sc-if>
+      <input type="password" value="{{ loginPassword }}" onChange="{{ onLoginPasswordChange }}" onKeyDown="{{ onLoginKeyDown }}" placeholder="Enter password" autoComplete="current-password" style="width:100%;padding:13px 16px;border:1px solid #e8e2d9;border-radius:11px;font-size:14px;font-family:inherit;background:#faf8f5;margin-bottom:12px;color:#2e2a26;"/>
+      <button onClick="{{ doLogin }}" style="width:100%;padding:13px;background:#5e8067;color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:0.2px;">Sign In</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ authed }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;min-height:100vh;">
+
+    <sc-if value="{{ sidebarIsDark }}" hint-placeholder-val="{{ true }}">
+      <div style="width:236px;flex-shrink:0;background:#3f5c47;display:flex;flex-direction:column;padding:26px 18px;position:sticky;top:0;height:100vh;">
+        <div style="display:flex;align-items:center;gap:10px;padding:0 8px 26px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d7e8d4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c0-6 4-10 10-10 1 8-3 14-10 14-3 0-4-2-4-4z"/><path d="M6 18C10 14 14 10 18 6"/></svg>
+          <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;color:#f7f4ee;letter-spacing:0.3px;">Pilates Studio</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <sc-if value="{{ isClientsNavActive }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ navToClients }}" style="display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:11px;border:none;background:rgba(255,255,255,0.14);color:#f7f4ee;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f7f4ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>
+              Clients
+            </button>
+          </sc-if>
+          <sc-if value="{{ isLibraryNavActive }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ navToClients }}" style="display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:11px;border:none;background:transparent;color:#c9d9c6;font-size:13.5px;font-weight:500;cursor:pointer;font-family:inherit;text-align:left;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c9d9c6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>
+              Clients
+            </button>
+          </sc-if>
+          <sc-if value="{{ isLibraryNavActive }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ navToLibrary }}" style="display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:11px;border:none;background:rgba(255,255,255,0.14);color:#f7f4ee;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f7f4ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5z"/><path d="M20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/></svg>
+              Movement Library
+            </button>
+          </sc-if>
+          <sc-if value="{{ isClientsNavActive }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ navToLibrary }}" style="display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:11px;border:none;background:transparent;color:#c9d9c6;font-size:13.5px;font-weight:500;cursor:pointer;font-family:inherit;text-align:left;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c9d9c6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5z"/><path d="M20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/></svg>
+              Movement Library
+            </button>
+          </sc-if>
+        </div>
+        <div style="flex:1;"></div>
+        <button onClick="{{ doLogout }}" style="display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:11px;border:1px solid rgba(255,255,255,0.16);background:transparent;color:#d7e0d4;font-size:12.5px;cursor:pointer;font-family:inherit;">
+          Log out
+        </button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ !sidebarIsDark }}" hint-placeholder-val="{{ false }}">
+      <div style="width:236px;flex-shrink:0;background:#f3efe9;border-right:1px solid #e8e2d9;display:flex;flex-direction:column;padding:26px 18px;position:sticky;top:0;height:100vh;">
+        <div style="display:flex;align-items:center;gap:10px;padding:0 8px 26px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5e8067" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c0-6 4-10 10-10 1 8-3 14-10 14-3 0-4-2-4-4z"/><path d="M6 18C10 14 14 10 18 6"/></svg>
+          <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;color:#3f5c47;letter-spacing:0.3px;">Pilates Studio</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <sc-if value="{{ isClientsNavActive }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ navToClients }}" style="display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:11px;border:none;background:#c8dcc9;color:#3f5c47;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3f5c47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>
+              Clients
+            </button>
+          </sc-if>
+          <sc-if value="{{ isLibraryNavActive }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ navToClients }}" style="display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:11px;border:none;background:transparent;color:#7a7068;font-size:13.5px;font-weight:500;cursor:pointer;font-family:inherit;text-align:left;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7a7068" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg>
+              Clients
+            </button>
+          </sc-if>
+          <sc-if value="{{ isLibraryNavActive }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ navToLibrary }}" style="display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:11px;border:none;background:#c8dcc9;color:#3f5c47;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3f5c47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5z"/><path d="M20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/></svg>
+              Movement Library
+            </button>
+          </sc-if>
+          <sc-if value="{{ isClientsNavActive }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ navToLibrary }}" style="display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:11px;border:none;background:transparent;color:#7a7068;font-size:13.5px;font-weight:500;cursor:pointer;font-family:inherit;text-align:left;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7a7068" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5z"/><path d="M20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/></svg>
+              Movement Library
+            </button>
+          </sc-if>
+        </div>
+        <div style="flex:1;"></div>
+        <button onClick="{{ doLogout }}" style="display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:11px;border:1px solid #e8e2d9;background:transparent;color:#7a7068;font-size:12.5px;cursor:pointer;font-family:inherit;">
+          Log out
+        </button>
+      </div>
+    </sc-if>
+
+    <div style="flex:1;min-width:0;padding:40px 44px 80px;">
+      <div style="max-width:1160px;margin:0 auto;">
+
+        <sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px;">
+            <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;margin:0;color:#2e2a26;">Movement Library</h2>
+            <span style="font-size:13px;color:#7a7068;">{{ totalMovementsLabel }}</span>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px;background:#ffffff;border:1px solid #e8e2d9;border-radius:14px;padding:12px;">
+            <div style="position:relative;flex:1;min-width:220px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a89f93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:13px;top:50%;transform:translateY(-50%);"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg>
+              <input type="text" placeholder="Search movements…" value="{{ libraryFilterBar.searchValue }}" onChange="{{ libraryFilterBar.onSearchChange }}" style="width:100%;padding:9px 14px 9px 36px;border:1px solid #e8e2d9;border-radius:9px;font-size:13px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+            </div>
+            <select onChange="{{ libraryFilterBar.onEquipmentChange }}" style="padding:9px 12px;border:1px solid #e8e2d9;border-radius:9px;font-size:13px;font-family:inherit;background:#faf8f5;color:#2e2a26;cursor:pointer;">
+              <sc-for list="{{ libraryFilterBar.equipmentOptions }}" as="opt" hint-placeholder-count="8">
+                <option value="{{ opt.value }}" selected="{{ opt.selected }}">{{ opt.label }}</option>
+              </sc-for>
+            </select>
+            <select onChange="{{ libraryFilterBar.onDifficultyChange }}" style="padding:9px 12px;border:1px solid #e8e2d9;border-radius:9px;font-size:13px;font-family:inherit;background:#faf8f5;color:#2e2a26;cursor:pointer;">
+              <sc-for list="{{ libraryFilterBar.difficultyOptions }}" as="opt" hint-placeholder-count="4">
+                <option value="{{ opt.value }}" selected="{{ opt.selected }}">{{ opt.label }}</option>
+              </sc-for>
+            </select>
+            <select onChange="{{ libraryFilterBar.onRegionChange }}" style="padding:9px 12px;border:1px solid #e8e2d9;border-radius:9px;font-size:13px;font-family:inherit;background:#faf8f5;color:#2e2a26;cursor:pointer;">
+              <sc-for list="{{ libraryFilterBar.regionOptions }}" as="opt" hint-placeholder-count="8">
+                <option value="{{ opt.value }}" selected="{{ opt.selected }}">{{ opt.label }}</option>
+              </sc-for>
+            </select>
+          </div>
+
+          <div style="font-size:13px;color:#7a7068;margin-bottom:14px;">{{ libraryResultCountLabel }}</div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;">
+            <sc-for list="{{ libraryCards }}" as="m" hint-placeholder-count="6">
+              <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:14px;padding:18px;">
+                <h4 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;margin:0 0 6px;color:#2e2a26;">{{ m.name }}</h4>
+                <p style="font-size:12.5px;color:#7a7068;line-height:1.55;margin:0 0 12px;">{{ m.desc }}</p>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  <span style="font-size:10.5px;padding:3px 9px;border-radius:20px;background:#f0e8dc;color:#8a7554;font-weight:500;">{{ m.equipment }}</span>
+                  <span style="font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:600;background:{{ m.diffBg }};color:{{ m.diffColor }};">{{ m.diffLabel }}</span>
+                  <span style="font-size:10.5px;padding:3px 9px;border-radius:20px;background:#f3efe9;color:#7a7068;font-weight:500;">{{ m.region }}</span>
+                  <sc-if value="{{ m.hasContra }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:10.5px;padding:3px 9px;border-radius:20px;background:#fdf0eb;color:#d97054;font-weight:500;">contraindications</span>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isClientList }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px;">
+            <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;margin:0;color:#2e2a26;">Clients</h2>
+            <sc-if value="{{ canAddClient }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ openNewClient }}" style="display:flex;align-items:center;gap:7px;padding:10px 20px;background:#7a9e82;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                Add Client
+              </button>
+            </sc-if>
+            <sc-if value="{{ !canAddClient }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size:13px;color:#7a7068;">10 client limit reached</span>
+            </sc-if>
+          </div>
+
+          <sc-if value="{{ clientsEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;padding:80px 24px;background:#ffffff;border:1px solid #e8e2d9;border-radius:18px;">
+              <div style="width:64px;height:64px;border-radius:50%;background:#eaf1e9;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a9e82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4 20c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>
+              </div>
+              <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;margin:0 0 6px;color:#2e2a26;">No clients yet</h3>
+              <p style="font-size:13.5px;color:#7a7068;margin:0 0 22px;">Add your first client to start building classes</p>
+              <button onClick="{{ openNewClient }}" style="padding:11px 22px;background:#7a9e82;color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;">+ Add Client</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ !clientsEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;">
+              <sc-for list="{{ clientsList }}" as="c" hint-placeholder-count="4">
+                <div onClick="{{ c.onClick }}" style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:22px;cursor:pointer;box-shadow:0 2px 10px rgba(60,50,35,0.05);">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                    <div style="width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:16px;color:#fff;background:{{ c.avatarBg }};">{{ c.initials }}</div>
+                    <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;margin:0;color:#2e2a26;">{{ c.name }}</h3>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <span style="font-size:10.5px;padding:3px 10px;border-radius:20px;font-weight:600;background:{{ c.expBadgeBg }};color:{{ c.expBadgeColor }};">{{ c.experience }}</span>
+                    <span style="font-size:10.5px;padding:3px 10px;border-radius:20px;background:#f3efe9;color:#7a7068;font-weight:500;">{{ c.sessionLength }} min</span>
+                    <span style="font-size:10.5px;padding:3px 10px;border-radius:20px;background:#f3efe9;color:#7a7068;font-weight:500;">{{ c.classesPerWeek }}x/week</span>
+                  </div>
+                  <sc-if value="{{ c.hasInjuries }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;align-items:center;gap:5px;margin-top:12px;">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#d97054" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4"/></svg>
+                      <span style="font-size:11.5px;color:#d97054;">Injury notes on file</span>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ isClientForm }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#7a7068;margin-bottom:20px;">
+            <span onClick="{{ navToClients }}" style="cursor:pointer;color:#5e8067;">Clients</span>
+            <span>›</span>
+            <span>{{ formTitle }}</span>
+          </div>
+          <div style="max-width:620px;">
+            <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;margin:0 0 22px;color:#2e2a26;">{{ formTitle }}</h2>
+            <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:28px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;">
+                <div>
+                  <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Name *</label>
+                  <input type="text" value="{{ formData.name }}" onChange="{{ onNameChange }}" placeholder="Client name" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+                </div>
+                <div>
+                  <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Age</label>
+                  <input type="number" value="{{ formData.age }}" onChange="{{ onAgeChange }}" placeholder="Age" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;">
+                <div>
+                  <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Experience Level</label>
+                  <select onChange="{{ onExperienceChange }}" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;cursor:pointer;">
+                    <sc-for list="{{ expOptions }}" as="opt" hint-placeholder-count="3">
+                      <option value="{{ opt.value }}" selected="{{ opt.selected }}">{{ opt.label }}</option>
+                    </sc-for>
+                  </select>
+                </div>
+                <div>
+                  <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Classes Per Week</label>
+                  <select onChange="{{ onCpwChange }}" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;cursor:pointer;">
+                    <sc-for list="{{ cpwOptions }}" as="opt" hint-placeholder-count="5">
+                      <option value="{{ opt.value }}" selected="{{ opt.selected }}">{{ opt.label }}</option>
+                    </sc-for>
+                  </select>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;">
+                <div>
+                  <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Session Length</label>
+                  <select onChange="{{ onLenChange }}" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;cursor:pointer;">
+                    <sc-for list="{{ lenOptions }}" as="opt" hint-placeholder-count="3">
+                      <option value="{{ opt.value }}" selected="{{ opt.selected }}">{{ opt.label }}</option>
+                    </sc-for>
+                  </select>
+                </div>
+                <div>
+                  <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Goals</label>
+                  <input type="text" value="{{ formData.goals }}" onChange="{{ onGoalsChange }}" placeholder="e.g. core strength, flexibility" style="width:100%;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;"/>
+                </div>
+              </div>
+              <div style="margin-bottom:18px;">
+                <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Injuries &amp; Health Notes</label>
+                <textarea value="{{ formData.injuries }}" onChange="{{ onInjuriesChange }}" placeholder="List any injuries, conditions, or health considerations…" style="width:100%;min-height:84px;padding:11px 14px;border:1px solid #e8e2d9;border-radius:9px;font-size:14px;font-family:inherit;background:#faf8f5;color:#2e2a26;resize:vertical;"></textarea>
+              </div>
+              <div style="margin-bottom:8px;">
+                <label style="display:block;font-size:11px;font-weight:700;color:#7a7068;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;">Repeat Classes</label>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border:1px solid #e8e2d9;border-radius:10px;background:#faf8f5;">
+                  <span style="font-size:13.5px;color:#2e2a26;">Use the same class structure each session</span>
+                  <label style="position:relative;width:42px;height:24px;flex-shrink:0;display:inline-block;">
+                    <input type="checkbox" checked="{{ formData.repeatClasses }}" onChange="{{ onRepeatChange }}" style="opacity:0;width:0;height:0;"/>
+                    <span style="position:absolute;inset:0;background:{{ toggleTrackColor }};border-radius:24px;cursor:pointer;transition:0.2s;"></span>
+                    <span style="position:absolute;width:18px;height:18px;top:3px;left:{{ toggleThumbLeft }};background:#fff;border-radius:50%;transition:0.2s;pointer-events:none;box-shadow:0 1px 2px rgba(0,0,0,0.2);"></span>
+                  </label>
+                </div>
+              </div>
+              <sc-if value="{{ hasFormError }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#fdecea;color:#c0392b;padding:10px 14px;border-radius:8px;font-size:13px;margin-top:14px;">{{ formError }}</div>
+              </sc-if>
+              <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:26px;">
+                <button onClick="{{ cancelForm }}" style="padding:10px 20px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Cancel</button>
+                <button onClick="{{ saveClientAction }}" style="padding:10px 22px;background:#7a9e82;color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">Save Client</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#7a7068;margin-bottom:20px;">
+            <span onClick="{{ navToClients }}" style="cursor:pointer;color:#5e8067;">Clients</span>
+            <span>›</span>
+            <span>{{ client.name }}</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div style="width:48px;height:48px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:17px;color:#fff;background:{{ client.avatarBg }};">{{ client.initials }}</div>
+              <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;margin:0;color:#2e2a26;">{{ client.name }}</h2>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button onClick="{{ openEditClientAction }}" style="display:flex;align-items:center;gap:6px;padding:8px 15px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2e2a26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/></svg>
+                Edit
+              </button>
+              <button onClick="{{ deleteClientAction }}" style="display:flex;align-items:center;gap:6px;padding:8px 15px;background:none;border:1px solid #e0b0a8;color:#d97054;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d97054" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/></svg>
+                Delete
+              </button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start;">
+            <div>
+              <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;padding:20px;margin-bottom:16px;">
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:12px;color:#7a7068;">Experience</span>
+                    <span style="font-size:10.5px;padding:3px 10px;border-radius:20px;font-weight:600;background:{{ client.expBadgeBg }};color:{{ client.expBadgeColor }};">{{ client.experience }}</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:12px;color:#7a7068;">Session</span>
+                    <span style="font-size:13px;font-weight:600;">{{ client.sessionLength }} min</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:12px;color:#7a7068;">Frequency</span>
+                    <span style="font-size:13px;font-weight:600;">{{ client.classesPerWeek }}x per week</span>
+                  </div>
+                  <sc-if value="{{ client.hasAge }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-size:12px;color:#7a7068;">Age</span>
+                      <span style="font-size:13px;font-weight:600;">{{ client.age }}</span>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ client.hasGoals }}" hint-placeholder-val="{{ false }}">
+                    <div style="border-top:1px solid #e8e2d9;padding-top:11px;">
+                      <span style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#7a7068;">Goals</span>
+                      <p style="font-size:13px;margin:5px 0 0;color:#2e2a26;">{{ client.goals }}</p>
+                    </div>
+                  </sc-if>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:12px;color:#7a7068;">Repeat classes</span>
+                    <span style="font-size:13px;font-weight:600;">{{ client.repeatLabel }}</span>
+                  </div>
+                </div>
+              </div>
+              <sc-if value="{{ client.hasInjuries }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#fdf0eb;border:1px solid #f0c8b8;border-radius:12px;padding:14px 16px;display:flex;gap:11px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97054" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4"/></svg>
+                  <div>
+                    <strong style="font-size:12px;font-weight:700;color:#d97054;display:block;margin-bottom:3px;">Injury Notes</strong>
+                    <p style="font-size:13px;margin:0;color:#2e2a26;">{{ client.injuries }}</p>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+
+            <div>
+              <div style="display:flex;gap:4px;border-bottom:1px solid #e8e2d9;margin-bottom:24px;">
+                <sc-if value="{{ isClassesTab }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ setClassesTab }}" style="padding:11px 18px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:#5e8067;border-bottom:2px solid #7a9e82;margin-bottom:-1px;font-family:inherit;">This Week's Classes</button>
+                </sc-if>
+                <sc-if value="{{ !isClassesTab }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ setClassesTab }}" style="padding:11px 18px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:#7a7068;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:inherit;">This Week's Classes</button>
+                </sc-if>
+                <sc-if value="{{ !isClassesTab }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ setHistoryTab }}" style="padding:11px 18px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:#5e8067;border-bottom:2px solid #7a9e82;margin-bottom:-1px;font-family:inherit;">Session History</button>
+                </sc-if>
+                <sc-if value="{{ isClassesTab }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ setHistoryTab }}" style="padding:11px 18px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:#7a7068;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:inherit;">Session History</button>
+                </sc-if>
+              </div>
+
+              <sc-if value="{{ isClassesTab }}" hint-placeholder-val="{{ true }}">
+                <sc-if value="{{ !hasGeneratedClasses }}" hint-placeholder-val="{{ true }}">
+                  <div style="text-align:center;padding:60px 24px;background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;">
+                    <div style="width:56px;height:56px;border-radius:50%;background:#eaf1e9;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7a9e82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+                    </div>
+                    <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;margin:0 0 6px;color:#2e2a26;">Ready to plan this week</h3>
+                    <p style="font-size:13.5px;color:#7a7068;margin:0 0 20px;">Generate {{ classesPerWeekLabel }} tailored to {{ client.name }}</p>
+                    <button onClick="{{ doGenerateAction }}" style="padding:11px 22px;background:#7a9e82;color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;">Generate This Week's Classes</button>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ hasGeneratedClasses }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+                    <span style="font-size:13px;color:#7a7068;">{{ generatedClassesSummary }}</span>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <button onClick="{{ doGenerateAction }}" style="padding:7px 14px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">Regenerate</button>
+                      <button onClick="{{ saveAllClassesAction }}" style="padding:7px 14px;background:#7a9e82;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">Save All Classes</button>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <sc-for list="{{ classCards }}" as="card" hint-placeholder-count="2">
+                      <div style="background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;overflow:hidden;">
+                        <div style="padding:15px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid #e8e2d9;background:#f3efe9;">
+                          <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;margin:0;color:#2e2a26;white-space:nowrap;">{{ card.title }}</h3>
+                          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                            <span style="font-size:12px;color:#7a7068;white-space:nowrap;">{{ card.movCountLabel }}</span>
+                            <sc-if value="{{ card.isEditing }}" hint-placeholder-val="{{ false }}">
+                              <button onClick="{{ card.doneEditingFn }}" style="padding:6px 13px;background:#7a9e82;color:#fff;border:none;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;">Done Editing</button>
+                            </sc-if>
+                            <sc-if value="{{ !card.isEditing }}" hint-placeholder-val="{{ true }}">
+                              <button onClick="{{ card.startEditingFn }}" style="padding:6px 13px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;">Edit Class</button>
+                            </sc-if>
+                          </div>
+                        </div>
+                        <div style="padding:16px 20px;">
+                          <sc-if value="{{ card.hasInjuryNote }}" hint-placeholder-val="{{ false }}">
+                            <div style="font-size:12px;color:#d97054;margin-bottom:12px;display:flex;gap:5px;align-items:flex-start;">
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#d97054" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4"/></svg>
+                              <span>Injury notes: {{ card.injuryNoteText }}</span>
+                            </div>
+                          </sc-if>
+                          <div style="display:flex;flex-direction:column;gap:6px;">
+                            <sc-for list="{{ card.rows }}" as="row" hint-placeholder-count="8">
+                              <sc-if value="{{ row.isDivider }}" hint-placeholder-val="{{ false }}">
+                                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#7a7068;padding:9px 4px 2px;">{{ row.label }}</div>
+                              </sc-if>
+                              <sc-if value="{{ !row.isDivider }}" hint-placeholder-val="{{ true }}">
+                                <div draggable="{{ row.draggable }}" onDragStart="{{ row.onDragStart }}" onDragOver="{{ row.onDragOver }}" onDrop="{{ row.onDrop }}" onDragEnd="{{ row.onDragEnd }}" style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 13px;border-radius:9px;position:relative;background:{{ row.bg }};border:1px solid {{ row.borderColor }};opacity:{{ row.opacity }};">
+                                  <sc-if value="{{ row.draggable }}" hint-placeholder-val="{{ false }}">
+                                    <span style="cursor:grab;flex-shrink:0;display:flex;">
+                                      <svg width="14" height="14" viewBox="0 0 24 24" fill="#a89f93"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg>
+                                    </span>
+                                  </sc-if>
+                                  <div style="flex:1 1 200px;min-width:160px;overflow:hidden;">
+                                    <div style="font-weight:600;font-size:13px;color:#2e2a26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ row.name }}</div>
+                                    <sc-if value="{{ row.hasDesc }}" hint-placeholder-val="{{ false }}">
+                                      <div style="font-size:11px;color:#7a7068;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ row.descShort }}</div>
+                                    </sc-if>
+                                  </div>
+                                  <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;flex-wrap:wrap;">
+                                    <sc-if value="{{ row.hasWarning }}" hint-placeholder-val="{{ false }}">
+                                      <span style="font-size:10.5px;background:#fdf0eb;color:#d97054;border:1px solid #f0c8b8;padding:2px 9px;border-radius:20px;">⚠ check injury</span>
+                                    </sc-if>
+                                    <span style="font-size:11px;color:#7a7068;">{{ row.equipment }}</span>
+                                    <span style="font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:600;background:{{ row.diffBg }};color:{{ row.diffColor }};">{{ row.diffLabel }}</span>
+                                    <sc-if value="{{ row.editable }}" hint-placeholder-val="{{ false }}">
+                                      <button onClick="{{ row.onSwap }}" title="Swap" style="background:none;border:none;cursor:pointer;padding:5px 6px;border-radius:6px;color:#7a7068;display:flex;">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7a7068" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h11l-3-3M20 16H9l3 3"/></svg>
+                                      </button>
+                                      <button onClick="{{ row.onDelete }}" title="Remove" style="background:none;border:none;cursor:pointer;padding:5px 6px;border-radius:6px;color:#7a7068;display:flex;">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7a7068" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                                      </button>
+                                    </sc-if>
+                                  </div>
+                                </div>
+                              </sc-if>
+                            </sc-for>
+                          </div>
+                          <sc-if value="{{ card.isEditing }}" hint-placeholder-val="{{ false }}">
+                            <sc-if value="{{ !card.showAddPanel }}" hint-placeholder-val="{{ true }}">
+                              <button onClick="{{ card.toggleAddPanelFn }}" style="margin-top:14px;padding:7px 14px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">+ Add Movement</button>
+                            </sc-if>
+                            <sc-if value="{{ card.showAddPanel }}" hint-placeholder-val="{{ false }}">
+                              <div style="background:#faf8f5;border:1px solid #e8e2d9;border-radius:12px;padding:18px;margin-top:14px;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                                  <h4 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:16px;margin:0;color:#2e2a26;">Add Movement</h4>
+                                  <button onClick="{{ card.toggleAddPanelFn }}" style="background:none;border:none;cursor:pointer;color:#7a7068;padding:4px;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7a7068" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                                  </button>
+                                </div>
+                                <input type="text" placeholder="Search movements…" value="{{ card.addPanel.searchValue }}" onChange="{{ card.addPanel.onSearchChange }}" style="width:100%;padding:9px 13px;border:1px solid #e8e2d9;border-radius:8px;font-size:13px;font-family:inherit;background:#ffffff;color:#2e2a26;margin-bottom:12px;"/>
+                                <div style="max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">
+                                  <sc-for list="{{ card.addPanel.results }}" as="s" hint-placeholder-count="5">
+                                    <div onClick="{{ s.onClick }}" style="border:1px solid #e8e2d9;border-radius:9px;padding:11px 14px;cursor:pointer;background:#ffffff;">
+                                      <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;color:#2e2a26;">{{ s.name }}</div>
+                                      <div style="font-size:11.5px;color:#7a7068;margin-top:2px;">{{ s.meta }}</div>
+                                    </div>
+                                  </sc-for>
+                                </div>
+                              </div>
+                            </sc-if>
+                          </sc-if>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </sc-if>
+
+              <sc-if value="{{ !isClassesTab }}" hint-placeholder-val="{{ false }}">
+                <sc-if value="{{ !hasHistory }}" hint-placeholder-val="{{ true }}">
+                  <div style="text-align:center;padding:60px 24px;background:#ffffff;border:1px solid #e8e2d9;border-radius:16px;">
+                    <div style="width:56px;height:56px;border-radius:50%;background:#eaf1e9;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7a9e82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5z"/><path d="M20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/></svg>
+                    </div>
+                    <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;margin:0 0 6px;color:#2e2a26;">No history yet</h3>
+                    <p style="font-size:13.5px;color:#7a7068;margin:0;">Generate and save classes to build a session history</p>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ hasHistory }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:13px;color:#7a7068;margin-bottom:14px;">{{ historyCountLabel }}</div>
+                  <div style="display:flex;flex-direction:column;gap:12px;">
+                    <sc-for list="{{ historyItems }}" as="h" hint-placeholder-count="3">
+                      <div style="border:1px solid #e8e2d9;border-radius:14px;overflow:hidden;">
+                        <div onClick="{{ h.toggleFn }}" style="padding:14px 18px;background:#f3efe9;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
+                          <div>
+                            <div style="font-weight:600;font-size:13.5px;color:#2e2a26;">{{ h.title }}</div>
+                            <div style="display:flex;gap:14px;margin-top:4px;">
+                              <span style="font-size:11.5px;color:#7a7068;">{{ h.lengthLabel }}</span>
+                              <span style="font-size:11.5px;color:#7a7068;">{{ h.movCountLabel }}</span>
+                            </div>
+                          </div>
+                          <sc-if value="{{ h.isOpen }}" hint-placeholder-val="{{ false }}">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7a7068" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+                          </sc-if>
+                          <sc-if value="{{ !h.isOpen }}" hint-placeholder-val="{{ true }}">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7a7068" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                          </sc-if>
+                        </div>
+                        <sc-if value="{{ h.isOpen }}" hint-placeholder-val="{{ false }}">
+                          <div style="padding:14px 18px;border-top:1px solid #e8e2d9;display:flex;flex-direction:column;gap:7px;">
+                            <sc-for list="{{ h.movements }}" as="hm" hint-placeholder-count="8">
+                              <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:#faf8f5;border:1px solid #e8e2d9;border-radius:8px;">
+                                <div style="flex:1;font-size:13px;font-weight:500;color:#2e2a26;">{{ hm.name }}</div>
+                                <span style="font-size:11px;color:#7a7068;">{{ hm.equipment }}</span>
+                                <span style="font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:600;background:{{ hm.diffBg }};color:{{ hm.diffColor }};">{{ hm.diffLabel }}</span>
+                              </div>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ showSwapModal }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;background:rgba(30,26,20,0.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#ffffff;border-radius:20px;width:100%;max-width:640px;max-height:82vh;overflow:hidden;display:flex;flex-direction:column;animation:sg-modal-in 0.2s ease;">
+      <div style="padding:20px 24px 16px;border-bottom:1px solid #e8e2d9;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+        <div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;margin:0;color:#2e2a26;">Swap: {{ swapMovementName }}</h3>
+          <p style="font-size:12px;color:#7a7068;margin:3px 0 0;">{{ swapMovementMeta }}</p>
+        </div>
+        <button onClick="{{ closeSwapAction }}" style="background:none;border:none;cursor:pointer;color:#7a7068;padding:6px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a7068" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div style="overflow-y:auto;padding:22px 24px;flex:1;">
+
+        <sc-if value="{{ isSwapPicker }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:12px;">
+            <div onClick="{{ pickAiMode }}" style="flex:1;padding:18px;border:1px solid #e8e2d9;border-radius:12px;text-align:center;cursor:pointer;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#7a9e82" style="margin:0 auto 8px;display:block;"><path d="M12 4l1.4 4.6L18 10l-4.6 1.4L12 16l-1.4-4.6L6 10l4.6-1.4L12 4z"/></svg>
+              <div style="font-size:13.5px;font-weight:600;color:#2e2a26;">AI Suggestions</div>
+              <div style="font-size:11.5px;color:#7a7068;margin-top:4px;">3 alternatives matched by region &amp; order</div>
+            </div>
+            <div onClick="{{ pickLibraryMode }}" style="flex:1;padding:18px;border:1px solid #e8e2d9;border-radius:12px;text-align:center;cursor:pointer;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a9e82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 8px;display:block;"><path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5z"/><path d="M20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/></svg>
+              <div style="font-size:13.5px;font-weight:600;color:#2e2a26;">Browse Library</div>
+              <div style="font-size:11.5px;color:#7a7068;margin-top:4px;">Pick any movement from the full library</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isSwapAi }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ backToPicker }}" style="margin-bottom:16px;padding:7px 14px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">← Back</button>
+          <p style="font-size:13px;color:#7a7068;margin:0 0 14px;">Alternatives matching <strong>{{ swapSectionRegion }}</strong></p>
+          <sc-if value="{{ aiEmpty }}" hint-placeholder-val="{{ false }}">
+            <p style="color:#7a7068;font-size:13px;">No close matches found. Try browsing the library.</p>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <sc-for list="{{ aiSuggestions }}" as="s" hint-placeholder-count="3">
+              <div onClick="{{ s.onClick }}" style="border:1px solid #e8e2d9;border-radius:11px;padding:14px 16px;cursor:pointer;">
+                <h4 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;margin:0 0 3px;color:#2e2a26;">{{ s.name }}</h4>
+                <p style="font-size:12px;color:#7a7068;margin:0;">{{ s.descShort }}</p>
+                <div style="margin-top:8px;display:flex;gap:6px;">
+                  <span style="font-size:10.5px;padding:3px 9px;border-radius:20px;background:#f0e8dc;color:#8a7554;font-weight:500;">{{ s.equipment }}</span>
+                  <span style="font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:600;background:{{ s.diffBg }};color:{{ s.diffColor }};">{{ s.diffLabel }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isSwapLibrary }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ backToPicker }}" style="margin-bottom:14px;padding:7px 14px;background:none;border:1px solid #e8e2d9;color:#2e2a26;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">← Back</button>
+          <input type="text" placeholder="Search movements…" value="{{ swapLibSearchValue }}" onChange="{{ onSwapLibSearchChange }}" style="width:100%;padding:9px 13px;border:1px solid #e8e2d9;border-radius:8px;font-size:13px;font-family:inherit;background:#faf8f5;color:#2e2a26;margin-bottom:14px;"/>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <sc-for list="{{ swapLibraryResults }}" as="s" hint-placeholder-count="6">
+              <div onClick="{{ s.onClick }}" style="border:1px solid #e8e2d9;border-radius:9px;padding:12px 15px;cursor:pointer;">
+                <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14.5px;color:#2e2a26;">{{ s.name }}</div>
+                <div style="font-size:11.5px;color:#7a7068;margin-top:2px;">{{ s.meta }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ showNotification }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#2e2a26;color:#fff;padding:13px 22px;border-radius:11px;font-size:13px;z-index:999;animation:sg-toast-in 0.25s ease;">{{ notificationText }}</div>
+</sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+// ============================================================
+// STATIC DATA
+// ============================================================
+const MOVEMENTS = [
+  {id:'m01',name:'The Hundred',desc:'Breathing warm-up that activates the powerhouse with rhythmic arm pumps while holding a curl.',equipment:'mat',difficulty:'beginner',section:'warm-up',bodyRegion:'core',contra:['neck injury','cervical strain','pregnancy']},
+  {id:'m02',name:'The Roll Up',desc:'A slow, articulate spinal flexion from lying to seated and back, building deep abdominal control.',equipment:'mat',difficulty:'beginner',section:'abdominal series',bodyRegion:'core',contra:['lower back pain','herniated disc','osteoporosis']},
+  {id:'m03',name:'The Roll Over',desc:'Legs travel overhead in an inverted stretch that lengthens the spine and opens the hamstrings.',equipment:'mat',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['neck injury','lower back pain','glaucoma','high blood pressure']},
+  {id:'m04',name:'Single Leg Circle',desc:'One leg traces circles in the hip socket to mobilise the joint and stabilise the pelvis.',equipment:'mat',difficulty:'beginner',section:'footwork',bodyRegion:'hips',contra:['hip replacement','hip labrum injury']},
+  {id:'m05',name:'Rolling Like a Ball',desc:'A massage for the spine: rolling back and forth balanced on the sacrum with knees hugged in.',equipment:'mat',difficulty:'beginner',section:'abdominal series',bodyRegion:'core',contra:['osteoporosis','scoliosis','lower back pain']},
+  {id:'m06',name:'Single Leg Stretch',desc:'Alternating knee-to-chest pulls with a lifted curl — the foundation of the abdominal series.',equipment:'mat',difficulty:'beginner',section:'abdominal series',bodyRegion:'core',contra:['neck injury','lower back pain']},
+  {id:'m07',name:'Double Leg Stretch',desc:'Arms and legs extend long then circle back in, creating full-body lengthening from a curled position.',equipment:'mat',difficulty:'intermediate',section:'abdominal series',bodyRegion:'core',contra:['neck injury','lower back pain','herniated disc']},
+  {id:'m08',name:'Single Straight Leg Stretch',desc:'Scissoring straight legs with a dynamic pulse to the chest, challenging hamstring flexibility and core stability.',equipment:'mat',difficulty:'intermediate',section:'abdominal series',bodyRegion:'core',contra:['neck injury','hamstring injury']},
+  {id:'m09',name:'Double Straight Leg Stretch',desc:'Both straight legs lower and lift while the upper back stays curled, demanding intense abdominal work.',equipment:'mat',difficulty:'intermediate',section:'abdominal series',bodyRegion:'core',contra:['neck injury','lower back pain','herniated disc']},
+  {id:'m10',name:'Crisscross',desc:'Rotation of the torso to alternate knees creates oblique strengthening from a curled position.',equipment:'mat',difficulty:'intermediate',section:'abdominal series',bodyRegion:'core',contra:['neck injury','lower back pain']},
+  {id:'m11',name:'Spine Stretch Forward',desc:'A seated forward fold with a scooped spine that decompresses the vertebrae and lengthens the back.',equipment:'mat',difficulty:'beginner',section:'cool-down',bodyRegion:'back',contra:['hamstring injury','sciatica']},
+  {id:'m12',name:'Open Leg Rocker',desc:'Balancing and rolling on the spine with wide straight legs outstretched, building control and flexibility.',equipment:'mat',difficulty:'intermediate',section:'abdominal series',bodyRegion:'core',contra:['osteoporosis','lower back pain','hip flexor injury']},
+  {id:'m13',name:'Corkscrew',desc:'Legs trace a corkscrew pattern from inverted, demanding full spinal and hip control.',equipment:'mat',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['neck injury','lower back pain','shoulder injury']},
+  {id:'m14',name:'The Saw',desc:'Seated spinal rotation with a forward reach — wrings out the torso and opens the back body.',equipment:'mat',difficulty:'beginner',section:'side body',bodyRegion:'back',contra:['sciatica','hamstring injury']},
+  {id:'m15',name:'Swan Prep',desc:'A gentle back extension lifting the chest from prone — the foundational back strengthener.',equipment:'mat',difficulty:'beginner',section:'back extension',bodyRegion:'back',contra:['lower back pain','spondylolisthesis','pregnancy']},
+  {id:'m16',name:'Swan Dive',desc:'A rocking arc from head to toes in back extension, building spinal strength and momentum control.',equipment:'mat',difficulty:'intermediate',section:'back extension',bodyRegion:'back',contra:['lower back pain','spondylolisthesis','wrist injury']},
+  {id:'m17',name:'Single Leg Kick',desc:'Prone double-pulse kicks alternate legs while the upper body lifts in back extension.',equipment:'mat',difficulty:'beginner',section:'back extension',bodyRegion:'back',contra:['knee injury','lower back pain']},
+  {id:'m18',name:'Double Leg Kick',desc:'Both heels kick to the seat then arms reach back as the chest lifts — a powerful back opener.',equipment:'mat',difficulty:'intermediate',section:'back extension',bodyRegion:'back',contra:['knee injury','lower back pain','shoulder injury']},
+  {id:'m19',name:'Neck Pull',desc:'A challenging roll-up variation with hands behind the head that builds deep flexion strength.',equipment:'mat',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['neck injury','lower back pain','osteoporosis']},
+  {id:'m20',name:'Scissors',desc:'Inverted leg scissors in the air, controlled from a strong supported mid-back position.',equipment:'mat',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['neck injury','shoulder injury','high blood pressure']},
+  {id:'m21',name:'Bicycle',desc:'Inverted bicycle legs blend scissoring with deep hip flexion and extension overhead.',equipment:'mat',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['neck injury','lower back pain','high blood pressure']},
+  {id:'m22',name:'Shoulder Bridge',desc:'A supine bridge series that isolates the hamstrings and glutes while stabilising the pelvis.',equipment:'mat',difficulty:'intermediate',section:'back extension',bodyRegion:'back',contra:['knee injury','shoulder injury']},
+  {id:'m23',name:'Spine Twist',desc:'Seated rotations with arms outstretched emphasise thoracic mobility and oblique engagement.',equipment:'mat',difficulty:'beginner',section:'side body',bodyRegion:'back',contra:['sciatica','disc herniation']},
+  {id:'m24',name:'Jackknife',desc:'From inverted hips, legs power upward and then float down — an advanced inversion and control exercise.',equipment:'mat',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['neck injury','shoulder injury','high blood pressure','glaucoma']},
+  {id:'m25',name:'Side Kick Front/Back',desc:'Lying on the side, the top leg swings to the front and back to challenge hip stability and flexibility.',equipment:'mat',difficulty:'beginner',section:'side body',bodyRegion:'hips',contra:['hip replacement','hip labrum injury']},
+  {id:'m26',name:'Side Kick Up/Down',desc:'The top leg lifts and lowers with control, building outer hip and adductor strength.',equipment:'mat',difficulty:'beginner',section:'side body',bodyRegion:'hips',contra:['hip replacement','hip labrum injury']},
+  {id:'m27',name:'Side Kick Circles',desc:'Small precise circles of the lifted leg work the entire hip girdle in a stabilised side position.',equipment:'mat',difficulty:'intermediate',section:'side body',bodyRegion:'hips',contra:['hip replacement','hip labrum injury']},
+  {id:'m28',name:'Teaser',desc:'The iconic V-balance — rolling up to a balance on the sit bones with straight legs lifted.',equipment:'mat',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['lower back pain','hip flexor injury','hamstring injury']},
+  {id:'m29',name:'Hip Circles',desc:'In a high side-plank, hips draw large circles to challenge core strength and shoulder stability.',equipment:'mat',difficulty:'advanced',section:'side body',bodyRegion:'core',contra:['shoulder injury','wrist injury']},
+  {id:'m30',name:'Swimming',desc:'Opposite arm and leg lift in prone alternating rhythmically, building back strength and coordination.',equipment:'mat',difficulty:'intermediate',section:'back extension',bodyRegion:'back',contra:['lower back pain','shoulder injury']},
+  {id:'m31',name:'Leg Pull Front',desc:'A plank variation where one leg lifts at a time, demanding full-body tension and balance.',equipment:'mat',difficulty:'advanced',section:'back extension',bodyRegion:'full body',contra:['wrist injury','shoulder injury']},
+  {id:'m32',name:'Leg Pull Back',desc:'Reverse plank with alternating leg lifts — a demanding posterior chain and shoulder exercise.',equipment:'mat',difficulty:'advanced',section:'back extension',bodyRegion:'full body',contra:['wrist injury','shoulder injury','lower back pain']},
+  {id:'m33',name:'Seal',desc:'A playful cool-down: rolling back and forth in a compact ball with clapping feet.',equipment:'mat',difficulty:'beginner',section:'cool-down',bodyRegion:'core',contra:['osteoporosis','lower back pain']},
+  {id:'m34',name:'Push Up',desc:'Classical Pilates push-ups follow a roll-down: the spine articulates down then pressing up off the hands.',equipment:'mat',difficulty:'intermediate',section:'cool-down',bodyRegion:'full body',contra:['wrist injury','shoulder injury']},
+  {id:'m35',name:'Mermaid Stretch',desc:'A seated side bend reaching over to lengthen the waist and intercostals.',equipment:'mat',difficulty:'beginner',section:'cool-down',bodyRegion:'back',contra:[]},
+  {id:'m36',name:'Pelvic Curl',desc:'Articulating the spine from neutral up to a bridge and back down, segment by segment.',equipment:'mat',difficulty:'beginner',section:'warm-up',bodyRegion:'back',contra:['lower back pain']},
+  {id:'m37',name:'Chest Lift',desc:'A controlled spinal flexion to build the foundation for all curl-up work.',equipment:'mat',difficulty:'beginner',section:'warm-up',bodyRegion:'core',contra:['neck injury']},
+  {id:'m38',name:'Cat-Cow',desc:'Spinal flexion and extension on all fours to warm up the spine and connect breath to movement.',equipment:'mat',difficulty:'beginner',section:'warm-up',bodyRegion:'back',contra:['wrist injury']},
+  {id:'m39',name:'Hip Flexor Lunge',desc:'A standing or kneeling lunge that opens the front of the hip, releasing tension before class.',equipment:'mat',difficulty:'beginner',section:'warm-up',bodyRegion:'hips',contra:['knee injury']},
+  {id:'m40',name:'Thread the Needle',desc:'From all fours, one arm threads under to rotate the thoracic spine, releasing upper back tightness.',equipment:'mat',difficulty:'beginner',section:'warm-up',bodyRegion:'back',contra:['shoulder injury']},
+  {id:'r01',name:'Footwork Parallel',desc:'Feet hip-width on the bar, pressing out and returning — the reformer foundation for leg strength.',equipment:'reformer',difficulty:'beginner',section:'footwork',bodyRegion:'legs',contra:['knee injury','hip replacement']},
+  {id:'r02',name:'Footwork V Position',desc:'Heels together in a small V, pressing out to work the inner thighs and rotators.',equipment:'reformer',difficulty:'beginner',section:'footwork',bodyRegion:'legs',contra:['knee injury','hip replacement']},
+  {id:'r03',name:'Footwork Arches',desc:'Mid-foot on the bar engages the intrinsic foot muscles and calf in the press.',equipment:'reformer',difficulty:'beginner',section:'footwork',bodyRegion:'legs',contra:['plantar fasciitis']},
+  {id:'r04',name:'Leg Circles on Reformer',desc:'From the straps, legs trace full circles to open the hip joint and lengthen the leg.',equipment:'reformer',difficulty:'beginner',section:'footwork',bodyRegion:'hips',contra:['hip replacement','hip labrum injury']},
+  {id:'r05',name:'Frog on Reformer',desc:'Bent knees open and extend in a frog-like movement from the straps, working inner thighs and hips.',equipment:'reformer',difficulty:'beginner',section:'footwork',bodyRegion:'hips',contra:['hip replacement','groin injury']},
+  {id:'r06',name:'Running on Reformer',desc:'Alternating heel raises while the carriage moves simulate running gait for calf and ankle mobility.',equipment:'reformer',difficulty:'beginner',section:'footwork',bodyRegion:'legs',contra:['plantar fasciitis','ankle injury']},
+  {id:'r07',name:'Reformer Hundred',desc:'The classical Hundred performed on the reformer with added spring resistance for the arm pumps.',equipment:'reformer',difficulty:'intermediate',section:'warm-up',bodyRegion:'core',contra:['neck injury','lower back pain']},
+  {id:'r08',name:'Short Spine Massage',desc:'A spinal articulation using the straps: hips peel up overhead and roll back down slowly.',equipment:'reformer',difficulty:'intermediate',section:'back extension',bodyRegion:'back',contra:['neck injury','osteoporosis','lower back pain']},
+  {id:'r09',name:'Knee Stretch Round',desc:'On all fours in a C-curve, press the carriage back and pull in — emphasising the powerhouse.',equipment:'reformer',difficulty:'intermediate',section:'footwork',bodyRegion:'core',contra:['wrist injury','knee injury']},
+  {id:'r10',name:'Knee Stretch Arched',desc:'All fours with an arched back, pressing back to build back extension strength and hip flexor opening.',equipment:'reformer',difficulty:'intermediate',section:'footwork',bodyRegion:'back',contra:['wrist injury','knee injury','lower back pain']},
+  {id:'r11',name:'Elephant on Reformer',desc:'Inverted V shape: pressing back from tented hands and feet, lengthening the posterior chain.',equipment:'reformer',difficulty:'intermediate',section:'footwork',bodyRegion:'back',contra:['wrist injury','hamstring injury']},
+  {id:'r12',name:'Long Stretch',desc:'Plank position on the reformer, moving the carriage with the arms — demanding full-body control.',equipment:'reformer',difficulty:'intermediate',section:'back extension',bodyRegion:'full body',contra:['wrist injury','shoulder injury']},
+  {id:'r13',name:'Down Stretch',desc:'An arched plank press that builds back extension and scapular stability.',equipment:'reformer',difficulty:'intermediate',section:'back extension',bodyRegion:'back',contra:['lower back pain','wrist injury','shoulder injury']},
+  {id:'r14',name:'Up Stretch',desc:'Transitioning from a plank to a downward-dog shape on the reformer, demanding deep hip hinge.',equipment:'reformer',difficulty:'advanced',section:'back extension',bodyRegion:'full body',contra:['wrist injury','hamstring injury']},
+  {id:'r15',name:'Stomach Massage Round',desc:'Seated at the edge of the carriage in a C-curve, pressing out and in with the legs.',equipment:'reformer',difficulty:'intermediate',section:'abdominal series',bodyRegion:'core',contra:['lower back pain']},
+  {id:'r16',name:'Stomach Massage Hands Back',desc:'Stomach massage variation with hands behind, opening the chest and demanding more spinal mobility.',equipment:'reformer',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['lower back pain','shoulder injury']},
+  {id:'r17',name:'Rowing Front',desc:'A sweeping arm gesture from C-curve to extension, tracing the classical rowing arc.',equipment:'reformer',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['shoulder injury','lower back pain']},
+  {id:'r18',name:'Rowing Back',desc:'Elbows press back then circle forward, opening the chest and strengthening the posterior shoulder.',equipment:'reformer',difficulty:'advanced',section:'abdominal series',bodyRegion:'back',contra:['shoulder injury']},
+  {id:'r19',name:'Backstroke on Reformer',desc:'Supine in the straps, arms sweep wide and down in a full-body integrative movement.',equipment:'reformer',difficulty:'advanced',section:'abdominal series',bodyRegion:'full body',contra:['shoulder injury','lower back pain']},
+  {id:'r20',name:'Teaser on Reformer',desc:'The iconic V-balance performed on the moving reformer carriage — extreme core challenge.',equipment:'reformer',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['lower back pain','hip flexor injury']},
+  {id:'c01',name:'Leg Springs Supine',desc:'Lying on the cadillac with leg springs, pressing legs away and returning to work core and legs together.',equipment:'cadillac',difficulty:'beginner',section:'footwork',bodyRegion:'legs',contra:['hip replacement']},
+  {id:'c02',name:'Arm Springs Standing',desc:'Standing facing the cadillac, spring-resisted arm movements build scapular control and posture.',equipment:'cadillac',difficulty:'beginner',section:'warm-up',bodyRegion:'arms',contra:['shoulder injury']},
+  {id:'c03',name:'Push Through Bar',desc:'Seated, the push-through bar presses overhead and comes forward — spinal and shoulder mobility.',equipment:'cadillac',difficulty:'intermediate',section:'back extension',bodyRegion:'back',contra:['shoulder injury','lower back pain']},
+  {id:'c04',name:'Roll Back on Cadillac',desc:'Holding the push-through bar, articulate back against spring resistance for deep abdominal control.',equipment:'cadillac',difficulty:'intermediate',section:'abdominal series',bodyRegion:'core',contra:['lower back pain','osteoporosis']},
+  {id:'c05',name:'Tower on Cadillac',desc:'Legs go overhead to a full inversion supported by the tower bar, building advanced control.',equipment:'cadillac',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['neck injury','high blood pressure','glaucoma']},
+  {id:'c06',name:'Cat Stretch Cadillac',desc:'From kneeling, the bar assists a deep spinal stretch through full flexion and extension.',equipment:'cadillac',difficulty:'beginner',section:'back extension',bodyRegion:'back',contra:['wrist injury','knee injury']},
+  {id:'c07',name:'Hanging on Cadillac',desc:'Hanging from the bar decompresses the spine and builds grip, shoulder, and core strength.',equipment:'cadillac',difficulty:'intermediate',section:'cool-down',bodyRegion:'back',contra:['shoulder injury','wrist injury']},
+  {id:'c08',name:'Mermaid on Cadillac',desc:'Side bending with spring support creates a deep lateral stretch through the entire side body.',equipment:'cadillac',difficulty:'intermediate',section:'side body',bodyRegion:'back',contra:[]},
+  {id:'c09',name:'Pole Series',desc:'A standing series with the vertical pole for balance, rotation, and upper-body connection.',equipment:'cadillac',difficulty:'intermediate',section:'warm-up',bodyRegion:'full body',contra:[]},
+  {id:'c10',name:'Teaser on Cadillac',desc:'The spring-supported teaser builds toward the full balance while giving feedback on alignment.',equipment:'cadillac',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['lower back pain','hip flexor injury']},
+  {id:'w01',name:'Footwork on Chair',desc:'Pressing the pedal down and up with various foot positions to build leg and core connection.',equipment:'wunda chair',difficulty:'beginner',section:'footwork',bodyRegion:'legs',contra:['knee injury']},
+  {id:'w02',name:'Pike on Chair',desc:'From a plank on the chair, hips pike up as the pedal is pressed down — extreme core demand.',equipment:'wunda chair',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['wrist injury','shoulder injury','lower back pain']},
+  {id:'w03',name:'Mountain Climb on Chair',desc:'Alternating knee drives while in a plank on the chair create dynamic core and hip flexor work.',equipment:'wunda chair',difficulty:'advanced',section:'abdominal series',bodyRegion:'full body',contra:['wrist injury','knee injury']},
+  {id:'w04',name:'Tendon Stretch on Chair',desc:'Balancing on the pedal, heels lower and raise for ankle and posterior chain strength.',equipment:'wunda chair',difficulty:'advanced',section:'back extension',bodyRegion:'legs',contra:['ankle injury','balance issues']},
+  {id:'w05',name:'Pull Up on Chair',desc:'Seated, hands press down as the body lifts — building powerful shoulder depression and core support.',equipment:'wunda chair',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['shoulder injury','wrist injury']},
+  {id:'w06',name:'Swan on Chair',desc:'Draped over the chair in prone, the pedal is pressed to lift into a back extension arc.',equipment:'wunda chair',difficulty:'intermediate',section:'back extension',bodyRegion:'back',contra:['lower back pain','spondylolisthesis']},
+  {id:'w07',name:'Seated Pumping',desc:'Seated upright, the pedal is pumped rhythmically to build hip flexor coordination and core engagement.',equipment:'wunda chair',difficulty:'beginner',section:'footwork',bodyRegion:'legs',contra:['hip flexor injury']},
+  {id:'w08',name:'Side Sit-Up on Chair',desc:'Side-lying off the chair, the body curls up laterally — an advanced oblique strengthener.',equipment:'wunda chair',difficulty:'advanced',section:'side body',bodyRegion:'core',contra:['lower back pain','shoulder injury']},
+  {id:'b01',name:'Side Stretch on Barrel',desc:'Draped side-on over the barrel, the body lengthens in a supported lateral arc — a deep side stretch.',equipment:'barrel',difficulty:'beginner',section:'side body',bodyRegion:'back',contra:[]},
+  {id:'b02',name:'Back Extension on Barrel',desc:'Lying prone over the arc, arms sweep up as the torso lifts into a supported back extension.',equipment:'barrel',difficulty:'intermediate',section:'back extension',bodyRegion:'back',contra:['lower back pain','spondylolisthesis']},
+  {id:'b03',name:'Abdominals on Barrel',desc:'Seated over the barrel with feet hooked, rolling back for a deeply supported abdominal curl.',equipment:'barrel',difficulty:'intermediate',section:'abdominal series',bodyRegion:'core',contra:['lower back pain','osteoporosis']},
+  {id:'b04',name:'Hip Circles on Barrel',desc:'Seated on top of the barrel, hips circle to mobilise the hip joint and challenge balance.',equipment:'barrel',difficulty:'intermediate',section:'side body',bodyRegion:'hips',contra:['hip replacement']},
+  {id:'b05',name:'Horseback on Barrel',desc:'Seated astride the arc in a high hip-flexed position, arms reach and rotate — an advanced balance.',equipment:'barrel',difficulty:'advanced',section:'abdominal series',bodyRegion:'core',contra:['hip replacement','lower back pain']},
+  {id:'b06',name:'Tendon Stretch on Barrel',desc:'Balanced on the barrel edge, heels lift and lower to challenge ankle strength and proprioception.',equipment:'barrel',difficulty:'advanced',section:'cool-down',bodyRegion:'legs',contra:['ankle injury']},
+  {id:'b07',name:'Side Kick on Barrel',desc:'Side-lying on the arc, the top leg swings with a bigger range than the mat equivalent allows.',equipment:'barrel',difficulty:'intermediate',section:'side body',bodyRegion:'hips',contra:['hip replacement','hip labrum injury']},
+  {id:'s01',name:'Ball Roll Out',desc:'Kneeling, arms roll the ball forward as the body hinges — a deep abdominal and shoulder challenge.',equipment:'stability ball',difficulty:'intermediate',section:'abdominal series',bodyRegion:'core',contra:['lower back pain','wrist injury']},
+  {id:'s02',name:'Plank on Ball',desc:'Forearms on the ball in a plank position — the unstable surface amplifies core demand significantly.',equipment:'stability ball',difficulty:'intermediate',section:'warm-up',bodyRegion:'core',contra:['lower back pain','shoulder injury']},
+  {id:'s03',name:'Hamstring Curl on Ball',desc:'Supine bridge with heels on the ball, curling it toward the hips — strong posterior chain work.',equipment:'stability ball',difficulty:'intermediate',section:'back extension',bodyRegion:'legs',contra:['knee injury','lower back pain']},
+  {id:'s04',name:'Bridge on Ball',desc:'Shoulders on the ball, hips lift to a tabletop — a supported and accessible glute and hamstring exercise.',equipment:'stability ball',difficulty:'beginner',section:'back extension',bodyRegion:'back',contra:['shoulder injury']},
+  {id:'s05',name:'Ball Pass',desc:'Lying supine, the ball passes from hands to feet and back — a full-range core integration challenge.',equipment:'stability ball',difficulty:'intermediate',section:'abdominal series',bodyRegion:'core',contra:['lower back pain','shoulder injury']},
+  {id:'s06',name:'Side Bend on Ball',desc:'Side-lying over the ball with feet stacked, the body arcs up for a loaded lateral stretch.',equipment:'stability ball',difficulty:'beginner',section:'side body',bodyRegion:'back',contra:[]},
+  {id:'s07',name:'Back Extension on Ball',desc:'Prone over the ball, the torso lifts in extension — supported and accessible back strengthening.',equipment:'stability ball',difficulty:'beginner',section:'back extension',bodyRegion:'back',contra:['lower back pain']},
+  {id:'s08',name:'Seated Balance on Ball',desc:'Sitting tall on the ball and lifting one foot at a time to challenge postural reflexes and core.',equipment:'stability ball',difficulty:'beginner',section:'warm-up',bodyRegion:'core',contra:['balance issues']},
+  {id:'mc01',name:'Inner Thigh Press Standing',desc:'Standing with the circle between the thighs, pulsing inward to activate the adductors.',equipment:'magic circle',difficulty:'beginner',section:'footwork',bodyRegion:'legs',contra:['hip replacement','groin injury']},
+  {id:'mc02',name:'Inner Thigh Press Supine',desc:'Lying with the circle between the knees, pressing inward to work the inner thighs.',equipment:'magic circle',difficulty:'beginner',section:'footwork',bodyRegion:'legs',contra:['groin injury']},
+  {id:'mc03',name:'Arm Press Seated',desc:'Seated with the circle between the palms, pressing in and releasing to work the chest and shoulders.',equipment:'magic circle',difficulty:'beginner',section:'warm-up',bodyRegion:'arms',contra:['shoulder injury','wrist injury']},
+  {id:'mc04',name:'Chest Expansion with Circle',desc:'Standing, the circle is held overhead and pulled apart gently to open the chest and strengthen upper back.',equipment:'magic circle',difficulty:'beginner',section:'warm-up',bodyRegion:'arms',contra:['shoulder injury']},
+  {id:'mc05',name:'Hundred with Circle',desc:'The Hundred performed with the circle between the ankles, adding an inner thigh challenge.',equipment:'magic circle',difficulty:'intermediate',section:'warm-up',bodyRegion:'core',contra:['neck injury','groin injury']},
+  {id:'mc06',name:'Side Bend with Circle',desc:'Standing with the circle overhead, bending side to side to deepen the lateral stretch.',equipment:'magic circle',difficulty:'intermediate',section:'side body',bodyRegion:'back',contra:['shoulder injury']},
+  {id:'mc07',name:'Leg Lift with Circle',desc:'Side-lying with the circle between the ankles, lifting both legs to work the outer hip and inner thigh.',equipment:'magic circle',difficulty:'intermediate',section:'side body',bodyRegion:'hips',contra:['hip replacement','groin injury']},
+  {id:'mc08',name:'Standing Series with Circle',desc:'A series of standing exercises with the circle — pressing in at various angles to challenge posture.',equipment:'magic circle',difficulty:'intermediate',section:'footwork',bodyRegion:'full body',contra:['balance issues']},
+  {id:'rb01',name:'Seated Row with Band',desc:'Seated with the band looped around feet, rows build upper back strength and postural alignment.',equipment:'resistance bands',difficulty:'beginner',section:'back extension',bodyRegion:'back',contra:['shoulder injury']},
+  {id:'rb02',name:'Chest Press with Band',desc:'Band anchored behind, pressing forward to work the chest and front of the shoulder.',equipment:'resistance bands',difficulty:'beginner',section:'warm-up',bodyRegion:'arms',contra:['shoulder injury']},
+  {id:'rb03',name:'Lat Pulldown with Band',desc:'Band overhead, pulling down to engage the lats and build shoulder stability.',equipment:'resistance bands',difficulty:'beginner',section:'back extension',bodyRegion:'back',contra:['shoulder injury']},
+  {id:'rb04',name:'Standing Side Kick with Band',desc:'Band around the ankle provides resistance to the side kick, intensifying hip abductor work.',equipment:'resistance bands',difficulty:'intermediate',section:'side body',bodyRegion:'hips',contra:['hip replacement','ankle injury']},
+  {id:'rb05',name:'Bicep Curl with Band',desc:'Standing on the band, curling both arms to build bicep and arm strength.',equipment:'resistance bands',difficulty:'beginner',section:'warm-up',bodyRegion:'arms',contra:['elbow injury']},
+  {id:'rb06',name:'Shoulder Series with Band',desc:'A series of shoulder movements — front raise, lateral raise, and external rotation — with the band.',equipment:'resistance bands',difficulty:'beginner',section:'warm-up',bodyRegion:'arms',contra:['shoulder injury']},
+  {id:'rb07',name:'Hamstring Stretch with Band',desc:'Supine, band around the foot to assist a long, supported hamstring stretch.',equipment:'resistance bands',difficulty:'beginner',section:'cool-down',bodyRegion:'legs',contra:['hamstring injury']},
+  {id:'rb08',name:'Footwork with Band',desc:'Seated with band around feet, leg presses against resistance to build hip and leg strength.',equipment:'resistance bands',difficulty:'intermediate',section:'footwork',bodyRegion:'legs',contra:['hip replacement']},
+  {id:'sp01',name:'Foam Roller Spine Release',desc:'Lying on the roller along the spine, arms open wide for a passive thoracic extension and chest opener.',equipment:'small props',difficulty:'beginner',section:'warm-up',bodyRegion:'back',contra:['osteoporosis']},
+  {id:'sp02',name:'Theraband Foot Exercises',desc:'Seated, the theraband provides resistance for pointing, flexing, and circling the foot.',equipment:'small props',difficulty:'beginner',section:'warm-up',bodyRegion:'legs',contra:['ankle injury']},
+  {id:'sp03',name:'Weighted Ball Arm Series',desc:'Standing, a light weighted ball is used for controlled arm circles and presses to build shoulder endurance.',equipment:'small props',difficulty:'beginner',section:'warm-up',bodyRegion:'arms',contra:['shoulder injury']},
+  {id:'sp04',name:'Small Ball Between Knees Hundred',desc:'The Hundred with a small ball squeezed between the knees to activate the inner thighs.',equipment:'small props',difficulty:'beginner',section:'warm-up',bodyRegion:'core',contra:['neck injury','groin injury']},
+  {id:'sp05',name:'Balance Board Standing',desc:'Standing on a balance board to improve proprioception, ankle stability, and postural reflexes.',equipment:'small props',difficulty:'intermediate',section:'warm-up',bodyRegion:'full body',contra:['ankle injury','balance issues']},
+];
+
+const LEVEL_COLORS = {
+  beginner: {bg:'#e8f4ea', color:'#3d7a47'},
+  intermediate: {bg:'#fdf0dc', color:'#b8720a'},
+  advanced: {bg:'#fbe4ee', color:'#b13d78'},
+};
+const AVATAR_COLORS = { beginner:'#7a9e82', intermediate:'#c99a3f', advanced:'#c0397a' };
+const EQUIPMENTS = [...new Set(MOVEMENTS.map(m=>m.equipment))].sort();
+const REGIONS = [...new Set(MOVEMENTS.map(m=>m.bodyRegion))].sort();
+const SECTION_ORDER = ['warm-up','footwork','abdominal series','side body','back extension','cool-down'];
+const SESSION_MOVEMENTS = {40:13,50:17,60:22};
+const SECTION_DISTRIBUTION = {
+  13: {'warm-up':2,'footwork':2,'abdominal series':3,'side body':2,'back extension':2,'cool-down':2},
+  17: {'warm-up':3,'footwork':3,'abdominal series':4,'side body':3,'back extension':3,'cool-down':1},
+  22: {'warm-up':3,'footwork':3,'abdominal series':5,'side body':3,'back extension':4,'cool-down':4},
+};
+const _PW = atob('cGlsYXRlczIwMjQ=');
+
+function newId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function formatDate(d){ return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+function injuriesList(client){ if(!client||!client.injuries) return []; return client.injuries.toLowerCase().split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean); }
+function movHasWarning(mov, client){
+  const injs = injuriesList(client);
+  if(!injs.length) return false;
+  const cStr = mov.contra.join(' ').toLowerCase();
+  return injs.some(inj => cStr.includes(inj) || inj.split(' ').some(w=>w.length>3 && cStr.includes(w)));
+}
+function diffPool(experience){
+  if(experience==='beginner') return ['beginner'];
+  if(experience==='intermediate') return ['beginner','intermediate'];
+  return ['beginner','intermediate','advanced'];
+}
+function generateClass(client, usedIds){
+  usedIds = usedIds || [];
+  const total = SESSION_MOVEMENTS[client.sessionLength] || 13;
+  const key = [13,17,22].reduce((a,b)=>Math.abs(b-total)<Math.abs(a-total)?b:a);
+  const dist = SECTION_DISTRIBUTION[key];
+  const pool = diffPool(client.experience);
+  const result = [];
+  SECTION_ORDER.forEach(section=>{
+    const count = dist[section]||0;
+    let candidates = MOVEMENTS.filter(m=> m.section===section && pool.includes(m.difficulty) && !result.some(r=>r.id===m.id) && !usedIds.includes(m.id));
+    if(!candidates.length) candidates = MOVEMENTS.filter(m=>m.section===section && pool.includes(m.difficulty) && !result.some(r=>r.id===m.id));
+    if(!candidates.length) candidates = MOVEMENTS.filter(m=>m.section===section);
+    result.push(...shuffle(candidates).slice(0,count));
+  });
+  return result;
+}
+function generateWeek(client){
+  const num = client.classesPerWeek || 2;
+  const classes = [];
+  if(client.repeatClasses){
+    const base = generateClass(client);
+    for(let i=0;i<num;i++) classes.push({movements:[...base]});
+  } else {
+    const allUsed = [];
+    for(let i=0;i<num;i++){
+      const movs = generateClass(client, allUsed);
+      movs.forEach(m=>allUsed.push(m.id));
+      classes.push({movements:movs});
+    }
+  }
+  return classes;
+}
+function getAISuggestions(mov, currentClass, client){
+  const pool = diffPool(client ? client.experience : 'advanced');
+  const inClass = currentClass.map(m=>m.id);
+  let candidates = MOVEMENTS.filter(m => m.id!==mov.id && !inClass.includes(m.id) && m.section===mov.section && m.bodyRegion===mov.bodyRegion && pool.includes(m.difficulty));
+  if(candidates.length<3){
+    const more = MOVEMENTS.filter(m => m.id!==mov.id && !inClass.includes(m.id) && m.section===mov.section && pool.includes(m.difficulty) && !candidates.some(c=>c.id===m.id));
+    candidates = [...candidates, ...more];
+  }
+  return shuffle(candidates).slice(0,3);
+}
+function applyFilters(movements, f){
+  return movements.filter(m=>{
+    if(f.equipment && f.equipment!=='all' && m.equipment!==f.equipment) return false;
+    if(f.difficulty && f.difficulty!=='all' && m.difficulty!==f.difficulty) return false;
+    if(f.bodyRegion && f.bodyRegion!=='all' && m.bodyRegion!==f.bodyRegion) return false;
+    if(f.search && !m.name.toLowerCase().includes(f.search.toLowerCase()) && !m.desc.toLowerCase().includes(f.search.toLowerCase())) return false;
+    return true;
+  });
+}
+function initials(name){
+  return (name||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase() || '?';
+}
+function defaultFormData(){
+  return { name:'', age:'', experience:'beginner', classesPerWeek:2, sessionLength:50, goals:'', injuries:'', repeatClasses:false };
+}
+
+class Component extends DCLogic {
+  state = {
+    authed: false,
+    loginPassword: '',
+    loginError: '',
+    view: 'clients',
+    clientView: 'list',
+    profileTab: 'classes',
+    selectedClientId: null,
+    editingClientId: null,
+    formData: defaultFormData(),
+    formError: '',
+    clients: [],
+    savedClasses: {},
+    generatedClasses: [],
+    editingClassIdx: null,
+    showAddPanel: false,
+    addPanelSearch: '',
+    swapState: null,
+    swapLibSearch: '',
+    historyOpen: {},
+    dragIdx: null,
+    notification: '',
+  };
+
+  componentDidMount(){
+    let clients = [], savedClasses = {};
+    try { clients = JSON.parse(localStorage.getItem('sg_clients')||'[]'); } catch(e){}
+    try { savedClasses = JSON.parse(localStorage.getItem('sg_classes')||'{}'); } catch(e){}
+    const authed = sessionStorage.getItem('sg_auth')==='1';
+    this.setState({ clients, savedClasses, authed });
+  }
+
+  persist(clients, savedClasses){
+    localStorage.setItem('sg_clients', JSON.stringify(clients));
+    localStorage.setItem('sg_classes', JSON.stringify(savedClasses));
+  }
+
+  showNotif(msg){
+    clearTimeout(this._notifTimer);
+    this.setState({ notification: msg });
+    this._notifTimer = setTimeout(()=>this.setState({notification:''}), 2200);
+  }
+
+  getClient(id){ return this.state.clients.find(c=>c.id===id); }
+
+  doLogin(){
+    if(this.state.loginPassword === _PW){
+      sessionStorage.setItem('sg_auth','1');
+      this.setState({ authed:true, loginError:'', loginPassword:'' });
+    } else {
+      this.setState({ loginError:'Incorrect password. Please try again.', loginPassword:'' });
+    }
+  }
+  onLoginKeyDown(e){ if(e.key==='Enter') this.doLogin(); }
+  doLogout(){
+    sessionStorage.removeItem('sg_auth');
+    this.setState({ authed:false, loginPassword:'' });
+  }
+
+  navTo(tab){
+    this.setState(s => ({ view: tab, clientView: tab==='clients' ? 'list' : s.clientView }));
+  }
+
+  openNewClient(){ this.setState({ editingClientId:null, clientView:'form', formData: defaultFormData(), formError:'' }); }
+  openEditClient(id){
+    const c = this.getClient(id);
+    this.setState({ editingClientId:id, clientView:'form', formData: {...defaultFormData(), ...c}, formError:'' });
+  }
+  openProfile(id){
+    this.setState({ selectedClientId:id, generatedClasses:[], editingClassIdx:null, profileTab:'classes', clientView:'profile' });
+  }
+  cancelForm(){
+    if(this.state.editingClientId) this.setState({ clientView:'profile' });
+    else this.setState({ clientView:'list' });
+  }
+
+  setFormField(field, transform){
+    return (e) => {
+      const raw = e.target.type==='checkbox' ? e.target.checked : e.target.value;
+      const value = transform ? transform(raw) : raw;
+      this.setState(s => ({ formData: { ...s.formData, [field]: value } }));
+    };
+  }
+
+  saveClient(){
+    const name = (this.state.formData.name||'').trim();
+    if(!name){ this.setState({ formError:'Name is required.' }); return; }
+    const fd = this.state.formData;
+    const data = {
+      name,
+      age: fd.age || null,
+      experience: fd.experience,
+      classesPerWeek: parseInt(fd.classesPerWeek),
+      sessionLength: parseInt(fd.sessionLength),
+      goals: (fd.goals||'').trim(),
+      injuries: (fd.injuries||'').trim(),
+      repeatClasses: !!fd.repeatClasses,
+    };
+    if(this.state.editingClientId){
+      const clients = this.state.clients.map(c => c.id===this.state.editingClientId ? {...c, ...data} : c);
+      this.persist(clients, this.state.savedClasses);
+      this.setState({ clients, selectedClientId:this.state.editingClientId, clientView:'profile', generatedClasses:[], formError:'' });
+      this.showNotif('Client updated');
+    } else {
+      if(this.state.clients.length>=10){ this.setState({formError:'10 client limit reached.'}); return; }
+      const c = { id:newId(), ...data };
+      const clients = [...this.state.clients, c];
+      this.persist(clients, this.state.savedClasses);
+      this.setState({ clients, selectedClientId:c.id, clientView:'profile', generatedClasses:[], formError:'' });
+      this.showNotif('Client added');
+    }
+  }
+
+  deleteClient(id){
+    if(!window.confirm('Delete this client and all their saved classes?')) return;
+    const clients = this.state.clients.filter(c=>c.id!==id);
+    const savedClasses = {...this.state.savedClasses};
+    delete savedClasses[id];
+    this.persist(clients, savedClasses);
+    this.setState({ clients, savedClasses, clientView:'list' });
+    this.showNotif('Client deleted');
+  }
+
+  setProfileTab(tab){ this.setState({ profileTab: tab }); }
+
+  doGenerate(){
+    const c = this.getClient(this.state.selectedClientId);
+    if(!c) return;
+    const classes = generateWeek(c).map(cls=>({ movements: cls.movements }));
+    this.setState({ generatedClasses: classes, editingClassIdx:null, showAddPanel:false });
+  }
+
+  saveAllClasses(){
+    const c = this.getClient(this.state.selectedClientId);
+    if(!c) return;
+    const savedClasses = {...this.state.savedClasses};
+    if(!savedClasses[c.id]) savedClasses[c.id] = [];
+    savedClasses[c.id] = [...savedClasses[c.id]];
+    const num = savedClasses[c.id].length;
+    this.state.generatedClasses.forEach((cls,i)=>{
+      savedClasses[c.id].unshift({
+        id:newId(), date:Date.now(), classNum:num+i+1, length:c.sessionLength,
+        movements: cls.movements.map(m=>({id:m.id,name:m.name,section:m.section,equipment:m.equipment,difficulty:m.difficulty})),
+      });
+    });
+    this.persist(this.state.clients, savedClasses);
+    this.setState({ savedClasses });
+    this.showNotif('Classes saved to history');
+  }
+
+  startEditing(idx){ this.setState({ editingClassIdx: idx, showAddPanel:false, addPanelSearch:'' }); }
+  doneEditing(){ this.setState({ editingClassIdx: null, showAddPanel:false }); }
+
+  removeMovement(classIdx, movIdx){
+    const generatedClasses = this.state.generatedClasses.map((cls,i)=>{
+      if(i!==classIdx) return cls;
+      const movements = cls.movements.filter((_,j)=>j!==movIdx);
+      return { movements };
+    });
+    this.setState({ generatedClasses });
+  }
+
+  toggleAddPanel(){ this.setState(s => ({ showAddPanel: !s.showAddPanel, addPanelSearch:'' })); }
+  onAddPanelSearch(e){ this.setState({ addPanelSearch: e.target.value }); }
+
+  addMovement(classIdx, movId){
+    const mov = MOVEMENTS.find(m=>m.id===movId);
+    if(!mov) return;
+    const generatedClasses = this.state.generatedClasses.map((cls,i)=>{
+      if(i!==classIdx) return cls;
+      return { movements: [...cls.movements, mov] };
+    });
+    this.setState({ generatedClasses, showAddPanel:false });
+  }
+
+  dragStart(movIdx){
+    return (e) => { this.setState({ dragIdx: movIdx }); try{ e.dataTransfer.effectAllowed='move'; }catch(err){} };
+  }
+  dragOverItem(e){ e.preventDefault(); }
+  dragEnd(){ this.setState({ dragIdx: null }); }
+  dragDrop(classIdx, movIdx){
+    return (e) => {
+      e.preventDefault();
+      const dragIdx = this.state.dragIdx;
+      if(dragIdx===null || dragIdx===movIdx) return;
+      const generatedClasses = this.state.generatedClasses.map((cls,i)=>{
+        if(i!==classIdx) return cls;
+        const movements = [...cls.movements];
+        const [item] = movements.splice(dragIdx,1);
+        movements.splice(movIdx,0,item);
+        return { movements };
+      });
+      this.setState({ generatedClasses, dragIdx:null });
+    };
+  }
+
+  openSwap(classIdx, movIdx){ this.setState({ swapState:{classIdx,movIdx,mode:null}, swapLibSearch:'' }); }
+  closeSwap(){ this.setState({ swapState:null }); }
+  setSwapMode(mode){ this.setState(s => ({ swapState: {...s.swapState, mode}, swapLibSearch:'' })); }
+  onSwapLibSearch(e){ this.setState({ swapLibSearch: e.target.value }); }
+  confirmSwap(movId){
+    const newMov = MOVEMENTS.find(m=>m.id===movId);
+    if(!newMov || !this.state.swapState) return;
+    const {classIdx, movIdx} = this.state.swapState;
+    const generatedClasses = this.state.generatedClasses.map((cls,i)=>{
+      if(i!==classIdx) return cls;
+      const movements = [...cls.movements];
+      movements[movIdx] = newMov;
+      return { movements };
+    });
+    this.setState({ generatedClasses, swapState:null });
+    this.showNotif('Swapped to ' + newMov.name);
+  }
+
+  toggleHistory(id){ this.setState(s => ({ historyOpen: {...s.historyOpen, [id]: !s.historyOpen[id]} })); }
+
+  libSetSearch(e){ this.setState({ libFilters: {...this.state.libFilters, search: e.target.value} }); }
+
+  // ============================================================
+  // RENDER
+  // ============================================================
+  renderVals(){
+    const st = this.state;
+    const libFilters = st.libFilters || {equipment:'all',difficulty:'all',bodyRegion:'all',search:''};
+
+    const mkDiff = (level) => {
+      const c = LEVEL_COLORS[level] || LEVEL_COLORS.beginner;
+      return { diffLabel: level, diffBg: c.bg, diffColor: c.color };
+    };
+    const shortDesc = (s,n) => s.length>n ? s.slice(0,n)+'…' : s;
+
+    // ---------- top-level nav ----------
+    const isLibrary = st.view === 'library';
+    const isClientList = st.view==='clients' && st.clientView==='list';
+    const isClientForm = st.view==='clients' && st.clientView==='form';
+    const isProfile = st.view==='clients' && st.clientView==='profile';
+
+    // ---------- library view ----------
+    const libraryFiltered = applyFilters(MOVEMENTS, libFilters);
+    const libraryCards = libraryFiltered.map(m => ({
+      id:m.id, name:m.name, desc:m.desc, equipment:m.equipment, region:m.bodyRegion,
+      hasContra: m.contra.length>0, ...mkDiff(m.difficulty),
+    }));
+    const mkOpts = (values, current) => values.map(v => ({ value: v.value, label: v.label, selected: v.value===current }));
+    const libraryFilterBar = {
+      searchValue: libFilters.search||'',
+      onSearchChange: (e)=>this.setState({libFilters:{...libFilters, search:e.target.value}}),
+      onEquipmentChange: (e)=>this.setState({libFilters:{...libFilters, equipment:e.target.value}}),
+      onDifficultyChange: (e)=>this.setState({libFilters:{...libFilters, difficulty:e.target.value}}),
+      onRegionChange: (e)=>this.setState({libFilters:{...libFilters, bodyRegion:e.target.value}}),
+      equipmentOptions: mkOpts([{value:'all',label:'All equipment'}, ...EQUIPMENTS.map(e=>({value:e,label:e}))], libFilters.equipment||'all'),
+      difficultyOptions: mkOpts([{value:'all',label:'All levels'},{value:'beginner',label:'Beginner'},{value:'intermediate',label:'Intermediate'},{value:'advanced',label:'Advanced'}], libFilters.difficulty||'all'),
+      regionOptions: mkOpts([{value:'all',label:'All regions'}, ...REGIONS.map(r=>({value:r,label:r}))], libFilters.bodyRegion||'all'),
+    };
+
+    // ---------- clients list ----------
+    const clientsList = st.clients.map(c => {
+      const lvl = LEVEL_COLORS[c.experience] || LEVEL_COLORS.beginner;
+      return {
+        id:c.id, name:c.name, initials: initials(c.name),
+        avatarBg: AVATAR_COLORS[c.experience]||AVATAR_COLORS.beginner,
+        experience: c.experience||'beginner', expBadgeBg: lvl.bg, expBadgeColor: lvl.color,
+        sessionLength: c.sessionLength||50, classesPerWeek: c.classesPerWeek||2,
+        hasInjuries: !!c.injuries,
+        onClick: () => this.openProfile(c.id),
+      };
+    });
+
+    // ---------- client form ----------
+    const editingClient = st.editingClientId ? this.getClient(st.editingClientId) : null;
+    const formTitle = editingClient ? ('Edit ' + editingClient.name) : 'New Client';
+
+    // ---------- profile ----------
+    let client = null, classesPerWeekLabel = '', generatedClassesSummary = '';
+    let classCards = [], hasGeneratedClasses = false;
+    let historyItems = [], hasHistory = false, historyCountLabel = '';
+    if(isProfile){
+      const c = this.getClient(st.selectedClientId);
+      if(c){
+        const lvl = LEVEL_COLORS[c.experience] || LEVEL_COLORS.beginner;
+        client = {
+          id:c.id, name:c.name, initials: initials(c.name), avatarBg: AVATAR_COLORS[c.experience]||AVATAR_COLORS.beginner,
+          experience: c.experience||'beginner', expBadgeBg: lvl.bg, expBadgeColor: lvl.color,
+          sessionLength: c.sessionLength||50, classesPerWeek: c.classesPerWeek||2,
+          hasAge: !!c.age, age: c.age, hasGoals: !!c.goals, goals: c.goals,
+          repeatLabel: c.repeatClasses ? 'Yes' : 'No',
+          hasInjuries: !!c.injuries, injuries: c.injuries,
+        };
+        classesPerWeekLabel = (c.classesPerWeek||2) + (c.classesPerWeek>1?' classes':' class');
+        hasGeneratedClasses = st.generatedClasses.length>0;
+        if(hasGeneratedClasses){
+          generatedClassesSummary = st.generatedClasses.length + (st.generatedClasses.length>1?' classes':' class') + ' generated · ' + c.sessionLength + ' min each';
+          classCards = st.generatedClasses.map((cls, idx) => {
+            const isEditing = st.editingClassIdx===idx;
+            let lastSection = '';
+            const rows = [];
+            cls.movements.forEach((mov, movIdx) => {
+              if(mov.section !== lastSection){
+                rows.push({ key:'div-'+mov.section+movIdx, isDivider:true, label: mov.section });
+                lastSection = mov.section;
+              }
+              const warn = movHasWarning(mov, c);
+              const dragging = isEditing && st.dragIdx===movIdx;
+              rows.push({
+                key: 'mov-'+idx+'-'+movIdx,
+                isDivider: false,
+                name: mov.name,
+                hasDesc: true,
+                descShort: shortDesc(mov.desc, 78),
+                equipment: mov.equipment,
+                ...mkDiff(mov.difficulty),
+                hasWarning: warn,
+                bg: warn ? '#fdf0eb' : '#faf8f5',
+                borderColor: warn ? '#f0c8b8' : '#e8e2d9',
+                opacity: dragging ? 0.4 : 1,
+                editable: isEditing,
+                draggable: isEditing,
+                onDragStart: isEditing ? this.dragStart(movIdx) : undefined,
+                onDragOver: isEditing ? this.dragOverItem.bind(this) : undefined,
+                onDrop: isEditing ? this.dragDrop(idx, movIdx) : undefined,
+                onDragEnd: isEditing ? this.dragEnd.bind(this) : undefined,
+                onSwap: () => this.openSwap(idx, movIdx),
+                onDelete: () => this.removeMovement(idx, movIdx),
+              });
+            });
+            let addPanel = null;
+            if(isEditing && st.showAddPanel){
+              const f = { equipment:'all', difficulty:'all', bodyRegion:'all', search: st.addPanelSearch||'' };
+              const filtered = applyFilters(MOVEMENTS, f).slice(0,25);
+              addPanel = {
+                searchValue: st.addPanelSearch||'',
+                onSearchChange: (e)=>this.setState({addPanelSearch:e.target.value}),
+                results: filtered.map(m => ({ id:m.id, name:m.name, meta: m.equipment+' · '+m.difficulty+' · '+m.section, onClick: ()=>this.addMovement(idx, m.id) })),
+              };
+            }
+            return {
+              key: 'class-'+idx,
+              title: 'Class ' + (idx+1) + ' — ' + c.name,
+              movCountLabel: cls.movements.length + ' movements · ' + c.sessionLength + ' min',
+              isEditing,
+              startEditingFn: () => this.startEditing(idx),
+              doneEditingFn: () => this.doneEditing(),
+              hasInjuryNote: !!c.injuries,
+              injuryNoteText: c.injuries,
+              rows,
+              showAddPanel: isEditing && st.showAddPanel,
+              toggleAddPanelFn: () => this.toggleAddPanel(),
+              addPanel,
+            };
+          });
+        }
+        const history = st.savedClasses[c.id] || [];
+        hasHistory = history.length>0;
+        historyCountLabel = history.length + (history.length>1?' saved sessions':' saved session');
+        historyItems = history.map(h => ({
+          id:h.id,
+          title: 'Class ' + h.classNum + ' — ' + formatDate(h.date),
+          lengthLabel: h.length + ' min',
+          movCountLabel: h.movements.length + ' movements',
+          isOpen: !!st.historyOpen[h.id],
+          toggleFn: () => this.toggleHistory(h.id),
+          movements: (st.historyOpen[h.id] ? h.movements : []).map(m => ({
+            name:m.name, equipment:m.equipment||'', ...mkDiff(m.difficulty||'beginner'),
+          })),
+        }));
+      }
+    }
+
+    // ---------- swap modal ----------
+    let showSwapModal = false, swapMovementName='', swapMovementMeta='', isSwapPicker=false, isSwapAi=false, isSwapLibrary=false;
+    let aiSuggestions = [], aiEmpty=false, swapSectionRegion='', swapLibraryResults=[];
+    if(st.swapState){
+      showSwapModal = true;
+      const cls = st.generatedClasses[st.swapState.classIdx];
+      const mov = cls ? cls.movements[st.swapState.movIdx] : null;
+      const c = this.getClient(st.selectedClientId);
+      if(mov){
+        swapMovementName = mov.name;
+        swapMovementMeta = mov.section + ' · ' + mov.bodyRegion;
+        swapSectionRegion = mov.section + ' · ' + mov.bodyRegion;
+        const mode = st.swapState.mode;
+        isSwapPicker = !mode;
+        isSwapAi = mode==='ai';
+        isSwapLibrary = mode==='library';
+        if(isSwapAi){
+          const suggestions = getAISuggestions(mov, cls.movements, c);
+          aiEmpty = suggestions.length===0;
+          aiSuggestions = suggestions.map(s => ({
+            id:s.id, name:s.name, descShort: shortDesc(s.desc,80), equipment:s.equipment,
+            ...mkDiff(s.difficulty), onClick: ()=>this.confirmSwap(s.id),
+          }));
+        }
+        if(isSwapLibrary){
+          const f = { equipment:'all', difficulty:'all', bodyRegion:'all', search: st.swapLibSearch||'' };
+          const filtered = applyFilters(MOVEMENTS, f).filter(m=>m.id!==mov.id).slice(0,30);
+          swapLibraryResults = filtered.map(m => ({ id:m.id, name:m.name, meta: m.equipment+' · '+m.difficulty+' · '+m.section, onClick: ()=>this.confirmSwap(m.id) }));
+        }
+      }
+    }
+
+    return {
+      authed: st.authed,
+      loginPassword: st.loginPassword,
+      loginError: st.loginError,
+      onLoginPasswordChange: (e)=>this.setState({loginPassword:e.target.value}),
+      onLoginKeyDown: this.onLoginKeyDown.bind(this),
+      doLogin: this.doLogin.bind(this),
+      doLogout: this.doLogout.bind(this),
+
+      sidebarIsDark: true,
+      isClientsNavActive: st.view==='clients',
+      isLibraryNavActive: st.view==='library',
+      navToClients: () => this.navTo('clients'),
+      navToLibrary: () => this.navTo('library'),
+
+      isLibrary, isClientList, isClientForm, isProfile,
+
+      totalMovementsLabel: MOVEMENTS.length + ' movements total',
+      libraryFilterBar,
+      libraryResultCountLabel: libraryFiltered.length + (libraryFiltered.length!==1?' movements shown':' movement shown'),
+      libraryCards,
+
+      canAddClient: st.clients.length<10,
+      clientsEmpty: st.clients.length===0,
+      clientsList,
+      openNewClient: this.openNewClient.bind(this),
+
+      formTitle,
+      formData: st.formData,
+      onNameChange: this.setFormField('name'),
+      onAgeChange: this.setFormField('age'),
+      onExperienceChange: this.setFormField('experience'),
+      onCpwChange: this.setFormField('classesPerWeek', v=>parseInt(v)),
+      onLenChange: this.setFormField('sessionLength', v=>parseInt(v)),
+      onGoalsChange: this.setFormField('goals'),
+      onInjuriesChange: this.setFormField('injuries'),
+      onRepeatChange: this.setFormField('repeatClasses'),
+      expOptions: mkOpts([{value:'beginner',label:'Beginner'},{value:'intermediate',label:'Intermediate'},{value:'advanced',label:'Advanced'}], st.formData.experience),
+      cpwOptions: mkOpts([1,2,3,4,5].map(n=>({value:n,label:n+'x per week'})), st.formData.classesPerWeek),
+      lenOptions: mkOpts([{value:40,label:'40 minutes'},{value:50,label:'50 minutes'},{value:60,label:'60 minutes'}], st.formData.sessionLength),
+      toggleTrackColor: st.formData.repeatClasses ? '#7a9e82' : '#e8e2d9',
+      toggleThumbLeft: st.formData.repeatClasses ? '21px' : '3px',
+      hasFormError: !!st.formError,
+      formError: st.formError,
+      saveClientAction: this.saveClient.bind(this),
+      cancelForm: this.cancelForm.bind(this),
+
+      client,
+      openEditClientAction: client ? (()=>this.openEditClient(client.id)) : undefined,
+      deleteClientAction: client ? (()=>this.deleteClient(client.id)) : undefined,
+      isClassesTab: st.profileTab==='classes',
+      setClassesTab: () => this.setProfileTab('classes'),
+      setHistoryTab: () => this.setProfileTab('history'),
+      classesPerWeekLabel,
+      hasGeneratedClasses,
+      generatedClassesSummary,
+      doGenerateAction: this.doGenerate.bind(this),
+      saveAllClassesAction: this.saveAllClasses.bind(this),
+      classCards,
+      hasHistory,
+      historyCountLabel,
+      historyItems,
+
+      showSwapModal, swapMovementName, swapMovementMeta,
+      isSwapPicker, isSwapAi, isSwapLibrary,
+      pickAiMode: () => this.setSwapMode('ai'),
+      pickLibraryMode: () => this.setSwapMode('library'),
+      backToPicker: () => this.setSwapMode(null),
+      closeSwapAction: this.closeSwap.bind(this),
+      swapSectionRegion, aiSuggestions, aiEmpty,
+      swapLibSearchValue: st.swapLibSearch||'',
+      onSwapLibSearchChange: this.onSwapLibSearch.bind(this),
+      swapLibraryResults,
+
+      showNotification: !!st.notification,
+      notificationText: st.notification,
+    };
+  }
+}
+
+</script>
+</body>
+</html>
